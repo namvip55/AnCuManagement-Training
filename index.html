@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>An Cư Management — Cẩm nang Ôn thi &amp; Sử dụng (.NET 10)</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div>
+          <h1 class="brand-title">An Cư Management — Training</h1>
+          <span class="brand-sub">BTL Lập trình .NET (Nhóm 2 - D19CNPM3)</span>
+        </div>
+        <span class="progress-pill" id="progressPill">Đã ôn: 0/8</span>
+      </div>
+      <nav class="nav-pills" aria-label="Điều hướng nhanh">
+        <a class="nav-pill active" href="#tong-quan">Tổng quan</a>
+        <a class="nav-pill" href="#phan-quyen">3 Chủ thể</a>
+        <a class="nav-pill" href="#thao-tac">Thao tác (Ảnh)</a>
+        <a class="nav-pill" href="#nguyen-thanh-nam">Phần của Nam</a>
+        <a class="nav-pill" href="#demo-va-van-dap">Demo &amp; Vấn đáp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Hệ thống Quản lý Chung cư An Cư (.NET 10 WinForms)</h1>
+      <p>
+        Tài liệu ôn thi trực quan trên điện thoại: nắm rõ công dụng, ma trận phân quyền 3 tác nhân,
+        từng nút bấm qua ảnh chụp thật đã chú thích, và phần việc chuyên sâu của <strong>Nguyễn Thành Nam (24810310230)</strong>.
+      </p>
+      <div class="hero-accounts">
+        <div class="acc-chip">
+          <strong>Chủ nhà (ChuNha)</strong><br />
+          User: <code>admin</code> · Pass: <code>admin123</code>
+        </div>
+        <div class="acc-chip">
+          <strong>Quản lý (QuanLy)</strong><br />
+          User: <code>quanly01</code> · Pass: <code>quanly123</code>
+        </div>
+        <div class="acc-chip">
+          <strong>Khách thuê (KhachThue)</strong><br />
+          User: <code>khachthue01</code> · Pass: <code>khach123</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. TONG QUAN -->
+    <section id="tong-quan" class="section">
+      <div class="section-header">
+        <h2 class="section-title">1. Công dụng tổng thể &amp; Kiến trúc 3 tầng</h2>
+      </div>
+
+      <div class="card">
+        <p>
+          <strong>Công dụng:</strong> Số hóa trọn vẹn vòng đời vận hành một tòa chung cư từ lúc chuẩn bị phòng,
+          bàn giao thiết bị, tiếp nhận cư dân, ký hợp đồng, chốt công tơ điện nước ngày 29–30 hàng tháng,
+          tự động lập hóa đơn (tiền phòng + điện 6 bậc EVN + nước 15.000đ/m³ + dịch vụ), thu tiền &amp; đối soát công nợ,
+          tiếp nhận báo hỏng 2 chiều đến xuất báo cáo Excel cho Chủ nhà.
+        </p>
+
+        <div class="arch-stack">
+          <div class="arch-layer">
+            <strong>1. AnCuManagement.GUI (Tầng Giao diện WinForms)</strong>
+            <span>12 Form + 2 UserControl (<code>UCDashboardCard</code>, <code>UCRoomStatusCard</code>) + <code>UiPolishHelper</code>. Nhúng form con trong <code>FormMain</code>.</span>
+          </div>
+          <div class="arch-layer" style="border-left-color:#0369a1;">
+            <strong>2. AnCuManagement.BLL (Tầng Nghiệp vụ)</strong>
+            <span>10 lớp BLL xử lý validate (CCCD 12 số, SĐT 10 số), khóa 5 lần sai, EVN 6 bậc, chặn thanh lý HĐ còn nợ, tính hóa đơn tháng.</span>
+          </div>
+          <div class="arch-layer" style="border-left-color:#047857;">
+            <strong>3. AnCuManagement.DAL (Tầng Truy xuất CSDL ADO.NET)</strong>
+            <span><code>DbHelper</code> (tự dò SQL Instance, gọi Stored Procedure tham số hóa), <code>DbInitializer</code>, và 10 lớp DAL.</span>
+          </div>
+          <div class="arch-layer" style="border-left-color:#6d28d9;">
+            <strong>4. AnCuManagement.DTO &amp; AnCuManagement.Common</strong>
+            <span>13 lớp DTO thực thể + tiện ích dùng chung (<code>AppConstants</code>, <code>PasswordHasher</code>, <code>ValidationHelper</code>, <code>FormatHelper</code>, <code>ExcelExportHelper</code>).</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PHAN QUYEN 3 CHU THE -->
+    <section id="phan-quyen" class="section">
+      <div class="section-header">
+        <h2 class="section-title">2. Phân quyền &amp; Vai trò của 3 Chủ thể</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-chunha">Chủ chung cư (ChuNha)</span>
+          <p><strong>Mở đầu:</strong> <code>FormBaoCaoThongKe</code> (Dashboard KPI).</p>
+          <p>Thấy đủ <strong>8 menu</strong>. Trọng tâm giám sát tỷ lệ lấp đầy, doanh thu 12 tháng, công nợ tồn đọng, xuất Excel và toàn quyền điều hành như Quản lý.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-quanly">Quản lý tòa nhà (QuanLy)</span>
+          <p><strong>Mở đầu:</strong> <code>FormPhong</code> (Danh mục phòng).</p>
+          <p>Thấy đủ <strong>8 menu</strong>. Làm toàn bộ nghiệp vụ vận hành: phòng/thiết bị, cư dân, hợp đồng, điện nước, hóa đơn, thu tiền, xử lý báo hỏng và đăng thông báo.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-khach">Cư dân / Khách thuê (KhachThue)</span>
+          <p><strong>Mở đầu:</strong> <code>FormHoaDonThanhToan</code>.</p>
+          <p><strong>Ẩn 3 menu:</strong> <code>Quản lý phòng</code>, <code>Quản lý khách thuê</code>, <code>Báo cáo thống kê</code>. Chỉ thấy dữ liệu phòng mình; được gửi báo hỏng, yêu cầu gia hạn/trả phòng và chấm sao.</p>
+        </div>
+      </div>
+
+      <div class="shot-grid two-col">
+        <div class="shot-box">
+          <div class="shot-caption">
+            <span>Màn hình Chủ nhà (admin)</span>
+            <span class="zoom-hint">Chạm để phóng to</span>
+          </div>
+          <img src="./assets/screenshots/01-auth/02-main-chunha.png" alt="Màn hình chính Chủ nhà" data-title="Chủ nhà - Dashboard mặc định" loading="lazy" />
+        </div>
+        <div class="shot-box">
+          <div class="shot-caption">
+            <span>Màn hình Quản lý (quanly01)</span>
+            <span class="zoom-hint">Chạm để phóng to</span>
+          </div>
+          <img src="./assets/screenshots/01-auth/03-main-quanly.png" alt="Màn hình chính Quản lý" data-title="Quản lý - Danh mục phòng mặc định" loading="lazy" />
+        </div>
+        <div class="shot-box">
+          <div class="shot-caption">
+            <span>Màn hình Khách thuê (khachthue01)</span>
+            <span class="zoom-hint">Chạm để phóng to</span>
+          </div>
+          <img src="./assets/screenshots/01-auth/04-main-khachthue.png" alt="Màn hình chính Khách thuê" data-title="Khách thuê - Hóa đơn riêng & 5 menu" loading="lazy" />
+        </div>
+        <div class="shot-box">
+          <div class="shot-caption">
+            <span>Đổi mật khẩu (dùng chung 3 vai trò)</span>
+            <span class="zoom-hint">Chạm để phóng to</span>
+          </div>
+          <img src="./assets/screenshots/01-auth/05-doimatkhau.png" alt="Form Đổi mật khẩu" data-title="Hệ thống -> Đổi mật khẩu" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THAO TAC CHI TIET CO ANH CHU THICH -->
+    <section id="thao-tac" class="section">
+      <div class="section-header">
+        <h2 class="section-title">3. Chi tiết thao tác &amp; Tương tác (Ảnh có số thứ tự)</h2>
+      </div>
+
+      <div class="filter-bar">
+        <span class="filter-label">Lọc theo chủ thể:</span>
+        <button class="filter-btn active" data-filter="all">Tất cả</button>
+        <button class="filter-btn" data-filter="chunha">Chủ nhà</button>
+        <button class="filter-btn" data-filter="quanly">Quản lý</button>
+        <button class="filter-btn" data-filter="khachthue">Khách thuê</button>
+      </div>
+
+      <!-- STEP 1: DANG NHAP -->
+      <article class="card" data-roles="chunha,quanly,khachthue">
+        <div class="flow-head">
+          <div>
+            <span class="badge badge-chunha">Chủ nhà</span>
+            <span class="badge badge-quanly">Quản lý</span>
+            <span class="badge badge-khach">Khách thuê</span>
+            <h3>Bước 1: Đăng nhập &amp; Đổi mật khẩu</h3>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="s1" /> Đã nắm</label>
+        </div>
+        <ol class="step-list">
+          <li>Nhập <strong>Tên đăng nhập</strong> và <strong>Mật khẩu</strong> tại <code>FormLogin</code> (sai quá <strong>5 lần</strong> sẽ tự khóa tài khoản).</li>
+          <li>Bấm <strong>Đăng nhập</strong> → hệ thống truyền <code>TaiKhoanDTO</code> sang <code>FormMain</code>, tự phân quyền menu và mở đúng màn hình mặc định.</li>
+          <li>Vào menu <strong>Hệ thống → Đổi mật khẩu</strong> nếu muốn đổi mật khẩu; chọn <strong>Hệ thống → Đăng xuất</strong> để quay lại màn hình đăng nhập.</li>
+        </ol>
+        <div class="shot-grid">
+          <div class="shot-box">
+            <div class="shot-caption"><span>FormLogin — Xác thực 3 vai trò</span><span class="zoom-hint">Chạm để phóng to</span></div>
+            <img src="./assets/screenshots/01-auth/01-login.png" alt="FormLogin có chú thích" data-title="FormLogin - Bước 1, 2, 3, 4" loading="lazy" />
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 2: PHONG & THIET BI -->
+      <article class="card" data-roles="chunha,quanly">
+        <div class="flow-head">
+          <div>
+            <span class="badge badge-quanly">Quản lý</span>
+            <span class="badge badge-chunha">Chủ nhà</span>
+            <h3>Bước 2: Quản lý Danh mục Phòng &amp; Thiết bị bàn giao</h3>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="s2" /> Đã nắm</label>
+        </div>
+        <ol class="step-list">
+          <li>Vào <strong>Quản lý phòng → Danh mục phòng</strong>: chọn dòng trên bảng hoặc chuyển tab <strong>Sơ đồ thẻ trực quan (Card Grid)</strong> rồi chạm vào thẻ phòng để nạp thông tin.</li>
+          <li>Dùng các nút <strong>+ Thêm mới</strong>, <strong>Cập nhật</strong>, <strong>Đổi trạng thái</strong> (Trống / Đang thuê / Sửa chữa / Đặt cọc), <strong>Cập nhật giá</strong> hoặc lọc theo tầng/trạng thái/giá.</li>
+          <li>Vào <strong>Quản lý phòng → Thiết bị &amp; Tiện nghi</strong>: chọn phòng tại ô <code>cboPhong</code>, nhập tên thiết bị/số lượng/tình trạng → bấm <strong>+ Thêm</strong>, <strong>Cập nhật</strong> hoặc <strong>Xóa thiết bị</strong>.</li>
+        </ol>
+        <div class="shot-grid two-col">
+          <div class="shot-box">
+            <div class="shot-caption"><span>Danh mục phòng (Dạng bảng &amp; Bộ lọc)</span><span class="zoom-hint">Chạm để phóng to</span></div>
+            <img src="./assets/screenshots/02-phong-thietbi-khach/06-phong-bang.png" alt="Quản lý phòng dạng bảng" data-title="FormPhong - Bảng & Bộ lọc" loading="lazy" />
+          </div>
+          <div class="shot-box">
+            <div class="shot-caption"><span>Sơ đồ thẻ trực quan (Card Grid)</span><span class="zoom-hint">Chạm để phóng to</span></div>
+            <img src="./assets/screenshots/02-phong-thietbi-khach/07-phong-card.png" alt="Sơ đồ thẻ phòng" data-title="FormPhong - Sơ đồ thẻ phòng" loading="lazy" />
+          </div>
+        </div>
+        <div class="shot-grid" style="margin-top:12px;">
+          <div class="shot-box">
+            <div class="shot-caption"><span>Thiết bị &amp; Tiện nghi theo phòng</span><span class="zoom-hint">Chạm để phóng to</span></div>
+            <img src="./assets/screenshots/02-phong-thietbi-khach/08-thietbi.png" alt="Thiết bị phòng" data-title="FormThietBiPhong - Gán tài sản" loading="lazy" />
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 3: KHACH THUE -->
+      <article class="card" data-roles="chunha,quanly">
+        <div class="flow-head">
+          <div>
+            <span class="badge badge-quanly">Quản lý</span>
+            <span class="badge badge-chunha">Chủ nhà</span>
+            <h3>Bước 3: Hồ sơ Cư dân &amp; Tự động cấp tài khoản</h3>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="s3" /> Đã nắm</label>
+        </div>
+        <ol class="step-list">
+          <li>Vào <strong>Quản lý khách thuê → Hồ sơ cư dân</strong>: nhập Họ tên, <strong>CCCD 12 số</strong> (chặn trùng toàn hệ thống), SĐT 10 số bắt đầu bằng <code>0</code>, Email, chọn phòng, tích <strong>Là Chủ hộ</strong> nếu đại diện phòng.</li>
+          <li>Tích <strong>Tự động tạo tài khoản cư dân</strong> rồi bấm <strong>+ Thêm mới</strong> → hệ thống tự sinh tài khoản đăng nhập cho khách (User = SĐT/CCCD, Pass mặc định = <strong>6 số cuối CCCD</strong>).</li>
+          <li>Dùng nút <strong>Xác thực CCCD/SĐT</strong> (gõ CCCD hoặc SĐT vào ô tìm kiếm) để kiểm tra nhanh danh tính cư dân; dùng <strong>Xóa mềm</strong> để lưu lịch sử khi khách chuyển đi.</li>
+        </ol>
+        <div class="shot-grid">
+          <div class="shot-box">
+            <div class="shot-caption"><span>Hồ sơ khách thuê &amp; Xác thực CCCD</span><span class="zoom-hint">Chạm để phóng to</span></div>
+            <img src="./assets/screenshots/02-phong-thietbi-khach/09-khachthue.png" alt="Hồ sơ khách thuê" data-title="FormKhachThue - CCCD & Tự tạo tài khoản" loading="lazy" />
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 4: HOP DONG (2 CHIEU) -->
+      <article class="card" data-roles="chunha,quanly,khachthue">
+        <div class="flow-head">
+          <div>
+            <span class="badge badge-quanly">Quản lý</span>
+            <span class="badge badge-khach">Khách thuê</span>
+            <h3>Bước 4: Lập, Gia hạn, Thanh lý Hợp đồng ↔ Khách gửi yêu cầu</h3>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="s4" /> Đã nắm</label>
+        </div>
+        <ol class="step-list">
+          <li><strong>Quản lý</strong> vào <strong>Hợp đồng → Hợp đồng thuê nhà</strong>: chọn Phòng (chỉ cho lập với phòng <code>Trống</code> hoặc <code>Đặt cọc</code>) &amp; Khách thuê → hệ thống tự gợi ý giá thuê &amp; tiền cọc → bấm <strong>+ Lập hợp đồng mới</strong>. Stored Procedure <code>sp_ThemHopDong</code> tự động gắn phòng cho khách và chuyển phòng sang <strong>Đang thuê</strong>.</li>
+          <li>Khi cần kéo dài thời hạn: chọn HĐ hiệu lực, chọn ngày kết thúc mới lớn hơn ngày cũ → bấm <strong>Gia hạn HĐ</strong>. Khi trả phòng: bấm <strong>Thanh lý hợp đồng</strong> (hệ thống <strong>chặn</strong> nếu phòng còn hóa đơn <code>Chưa thanh toán</code> / <code>Quá hạn</code>).</li>
+          <li><strong>Khách thuê</strong> vào cùng mục này sẽ thấy danh sách hợp đồng của riêng mình, bấm <strong>Yêu cầu gia hạn / chấm dứt HĐ</strong> để gửi thẳng phiếu yêu cầu sang Ban Quản lý, hoặc bấm <strong>In hợp đồng (PDF)</strong>.</li>
+        </ol>
+        <div class="shot-grid two-col">
+          <div class="shot-box">
+            <div class="shot-caption"><span>Quản lý: Lập, Gia hạn, Thanh lý, In PDF</span><span class="zoom-hint">Chạm để phóng to</span></div>
+            <img src="./assets/screenshots/03-hopdong-diennuoc/10-hopdong-quanly.png" alt="Hợp đồng góc nhìn Quản lý" data-title="FormHopDong - Quản lý" loading="lazy" />
+          </div>
+          <div class="shot-box">
+            <div class="shot-caption"><span>Khách thuê: Tra cứu &amp; Gửi yêu cầu gia hạn/trả phòng</span><span class="zoom-hint">Chạm để phóng to</span></div>
+            <img src="./assets/screenshots/03-hopdong-diennuoc/11-hopdong-khachthue.png" alt="Hợp đồng góc nhìn Khách thuê" data-title="FormHopDong - Khách thuê" loading="lazy" />
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 5: CHOT DIEN NUOC & DICH VU -->
+      <article class="card" data-roles="chunha,quanly,khachthue">
+        <div class="flow-head">
+          <div>
+            <span class="badge badge-quanly">Quản lý</span>
+            <span class="badge badge-khach">Khách thuê</span>
+            <h3>Bước 5: Chốt Chỉ số Điện Nước (ngày 29–30) &amp; Bảng giá EVN</h3>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="s5" /> Đã nắm</label>
+        </div>
+        <div class="callout warn">
+          <strong>Quy tắc bắt buộc:</strong> Phải chốt chỉ số điện nước của phòng trong kỳ tháng/năm đó trước, sau đó mới lập được Hóa đơn tháng!
+        </div>
+        <ol class="step-list">
+          <li><strong>Quản lý</strong> vào <strong>Điện nước &amp; Dịch vụ → Chỉ số điện nước</strong>: chọn Phòng, Tháng, Năm → ô <code>Điện cũ</code>/<code>Nước cũ</code> tự lấy từ chỉ số mới của tháng trước.</li>
+          <li>Nhập <code>Điện mới</code>, <code>Nước mới</code> (<code>&gt;=</code> số cũ) → xem tạm tính tiền điện 6 bậc EVN &amp; nước 15.000đ/m³ ngay bên dưới → bấm <strong>Lưu chốt chỉ số</strong>.</li>
+          <li>Tại <strong>Bảng giá dịch vụ</strong>: Quản lý có thể thêm/sửa gói dịch vụ và đối chiếu bảng giá EVN; <strong>Khách thuê</strong> xem được chỉ số riêng phòng mình &amp; bảng giá minh bạch.</li>
+        </ol>
+        <div class="shot-grid two-col">
+          <div class="shot-box">
+            <div class="shot-caption"><span>Ghi chốt chỉ số điện nước</span><span class="zoom-hint">Chạm để phóng to</span></div>
+            <img src="./assets/screenshots/03-hopdong-diennuoc/12-chiso-diennuoc.png" alt="Chỉ số điện nước" data-title="FormChiSoDienNuoc - Chốt số & Tạm tính EVN" loading="lazy" />
+          </div>
+          <div class="shot-box">
+            <div class="shot-caption"><span>Bảng giá dịch vụ &amp; Điện 6 bậc EVN</span><span class="zoom-hint">Chạm để phóng to</span></div>
+            <img src="./assets/screenshots/03-hopdong-diennuoc/13-dichvu-evn.png" alt="Dịch vụ và bảng giá EVN" data-title="FormDichVu - Dịch vụ & Biểu giá EVN" loading="lazy" />
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 6: HOA DON & THANH TOAN -->
+      <article class="card" data-roles="chunha,quanly,khachthue">
+        <div class="flow-head">
+          <div>
+            <span class="badge badge-quanly">Quản lý</span>
+            <span class="badge badge-khach">Khách thuê</span>
+            <h3>Bước 6: Tự động lập Hóa đơn → Thu tiền → Biên nhận điện tử</h3>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="s6" /> Đã nắm</label>
+        </div>
+        <ol class="step-list">
+          <li><strong>Quản lý</strong> vào <strong>Hóa đơn &amp; Thanh toán → Hóa đơn &amp; Thu tiền</strong> (Tab 1): chọn Phòng, Tháng, Năm → bấm <strong>Tự động lập hóa đơn</strong>. Hệ thống tự cộng: Tiền phòng theo HĐ hiệu lực + Điện EVN + Nước + Dịch vụ đang bật (trừ gửi xe ô tô mặc định).</li>
+          <li>Sang <strong>Tab 2 (Chi tiết hóa đơn &amp; Thu tiền)</strong>: kiểm tra từng dòng khoản thu, nhập số tiền trả (<code>&lt;= Còn nợ</code>), chọn hình thức → bấm <strong>XÁC NHẬN THU TIỀN</strong>. Khi tổng đã trả <code>&gt;= Tổng tiền</code>, CSDL tự đổi trạng thái sang <strong>Đã thanh toán</strong>.</li>
+          <li>Bấm <strong>In phiếu thu tiền / Biên nhận điện tử</strong> để xuất PDF. <strong>Khách thuê</strong> thấy hóa đơn phòng mình ngay khi đăng nhập và tự mở Tab 2 để soi chi tiết hoặc in biên nhận.</li>
+        </ol>
+        <div class="shot-grid two-col">
+          <div class="shot-box">
+            <div class="shot-caption"><span>Tab 1: Lập hóa đơn &amp; Lọc công nợ</span><span class="zoom-hint">Chạm để phóng to</span></div>
+            <img src="./assets/screenshots/04-hoadon-thanhtoan/14-hoadon-lap.png" alt="Lập hóa đơn tháng" data-title="FormHoaDonThanhToan - Tab 1" loading="lazy" />
+          </div>
+          <div class="shot-box">
+            <div class="shot-caption"><span>Tab 2: Bảng kê chi tiết &amp; Thu tiền</span><span class="zoom-hint">Chạm để phóng to</span></div>
+            <img src="./assets/screenshots/04-hoadon-thanhtoan/15-hoadon-thutien.png" alt="Thu tiền và in phiếu thu" data-title="FormHoaDonThanhToan - Tab 2" loading="lazy" />
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 7: YEU CAU & THONG BAO 2 CHIEU -->
+      <article class="card" data-roles="chunha,quanly,khachthue">
+        <div class="flow-head">
+          <div>
+            <span class="badge badge-khach">Khách thuê</span>
+            <span class="badge badge-quanly">Quản lý</span>
+            <h3>Bước 7: Phản ánh sự cố 2 chiều, Đánh giá sao &amp; Bảng tin Thông báo</h3>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="s7" /> Đã nắm</label>
+        </div>
+        <ol class="step-list">
+          <li><strong>Khách thuê gửi báo hỏng</strong> (Tab 1): chọn loại sự cố, nhập tiêu đề + nội dung (căn hộ tự khóa đúng phòng của khách) → bấm <strong>Gửi yêu cầu</strong>.</li>
+          <li><strong>Quản lý xử lý</strong> (Tab 1): chọn dòng yêu cầu của khách, đổi trạng thái sang <code>Đang xử lý</code> hoặc <code>Hoàn thành</code>, nhập kết quả sửa chữa → bấm <strong>Cập nhật tiến độ</strong>.</li>
+          <li><strong>Khách thuê đánh giá</strong>: chọn lại yêu cầu đã có trạng thái <strong>Hoàn thành</strong> → nút <strong>Gửi đánh giá (1–5 sao)</strong> tự mở khóa để khách chấm điểm.</li>
+          <li><strong>Bảng tin thông báo</strong> (Tab 2): Quản lý chọn phạm vi <code>Toàn tòa nhà</code> hoặc <code>Theo phòng</code> để đăng tin; Khách thuê nhận được tin chung và tin riêng của phòng mình.</li>
+        </ol>
+        <div class="shot-grid two-col">
+          <div class="shot-box">
+            <div class="shot-caption"><span>Khách thuê: Gửi báo hỏng &amp; Đánh giá 1–5 sao</span><span class="zoom-hint">Chạm để phóng to</span></div>
+            <img src="./assets/screenshots/05-yeucau-thongbao/17-yeucau-khachthue.png" alt="Khách thuê gửi yêu cầu" data-title="FormYeuCauThongBao - Khách thuê" loading="lazy" />
+          </div>
+          <div class="shot-box">
+            <div class="shot-caption"><span>Quản lý: Tiếp nhận &amp; Cập nhật tiến độ</span><span class="zoom-hint">Chạm để phóng to</span></div>
+            <img src="./assets/screenshots/05-yeucau-thongbao/18-yeucau-quanly.png" alt="Quản lý xử lý yêu cầu" data-title="FormYeuCauThongBao - Quản lý xử lý" loading="lazy" />
+          </div>
+        </div>
+        <div class="shot-grid" style="margin-top:12px;">
+          <div class="shot-box">
+            <div class="shot-caption"><span>Tab 2: Quản lý đăng thông báo toàn tòa nhà / theo phòng</span><span class="zoom-hint">Chạm để phóng to</span></div>
+            <img src="./assets/screenshots/05-yeucau-thongbao/19-thongbao-quanly.png" alt="Đăng thông báo chung cư" data-title="FormYeuCauThongBao - Đăng thông báo" loading="lazy" />
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 8: BAO CAO & EXCEL -->
+      <article class="card" data-roles="chunha,quanly">
+        <div class="flow-head">
+          <div>
+            <span class="badge badge-chunha">Chủ nhà</span>
+            <span class="badge badge-quanly">Quản lý</span>
+            <h3>Bước 8: Dashboard KPI &amp; Xuất báo cáo Excel</h3>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="s8" /> Đã nắm</label>
+        </div>
+        <ol class="step-list">
+          <li>Vào <strong>Báo cáo thống kê → Dashboard &amp; Báo cáo</strong>: Tab 1 hiển thị 4 thẻ KPI (Tỷ lệ lấp đầy, Doanh thu, Công nợ, Cư dân) + biểu đồ cột 12 tháng tự vẽ bằng GDI+.</li>
+          <li>Chuyển sang các tab <strong>Báo cáo Doanh thu</strong>, <strong>Báo cáo Công nợ</strong>, <strong>Tình trạng phòng &amp; Khách thuê</strong> → chọn kỳ → <strong>Xem báo cáo</strong> → bấm <strong>Xuất Excel</strong> (<code>.xlsx</code> qua ClosedXML).</li>
+        </ol>
+        <div class="shot-grid">
+          <div class="shot-box">
+            <div class="shot-caption"><span>Báo cáo Doanh thu &amp; Xuất Excel</span><span class="zoom-hint">Chạm để phóng to</span></div>
+            <img src="./assets/screenshots/06-baocao-dashboard/19-baocao-doanhthu.png" alt="Báo cáo doanh thu" data-title="FormBaoCaoThongKe - Doanh thu & Xuất Excel" loading="lazy" />
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. CHUYEN SAU NGUYEN THANH NAM -->
+    <section id="nguyen-thanh-nam" class="section">
+      <div class="section-header">
+        <h2 class="section-title">4. Mục chuyên sâu: Phần việc của Nguyễn Thành Nam (24810310230)</h2>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-nam">Nhóm trưởng · Khung 3 tầng · UC1 Đăng nhập &amp; Phân quyền</span>
+        <div class="callout nam">
+          <strong>Tóm tắt 1 câu khi giảng viên hỏi "Em làm phần nào?":</strong><br />
+          "Em làm Nhóm trưởng, thiết kế kiến trúc 3 tầng (.NET 10), tầng hạ tầng kết nối CSDL (<code>DbHelper</code>, <code>PasswordHasher</code>, <code>AppConstants</code>) và toàn bộ phân hệ <strong>UC1: Đăng nhập, Khóa tài khoản khi sai 5 lần, Đổi mật khẩu và Khung điều hướng phân quyền 3 vai trò <code>FormMain</code></strong>."
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tầng</th>
+                <th>Tệp mã nguồn của Nam</th>
+                <th>Trách nhiệm cốt lõi cần nhớ để trả lời</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>GUI</strong></td>
+                <td><code>FormLogin.cs</code></td>
+                <td>Nhận user/pass, gọi <code>TaiKhoanBLL.DangNhap</code>. Nếu đúng thì <code>this.Hide()</code>, mở <code>FormMain(taiKhoan)</code> bằng <code>ShowDialog()</code>. Khi đăng xuất, xóa sạch <code>txtMatKhau</code> và <code>this.Show()</code> lại.</td>
+              </tr>
+              <tr>
+                <td><strong>GUI</strong></td>
+                <td><code>FormMain.cs</code></td>
+                <td>Hiển thị họ tên, vai trò, đồng hồ thời gian thực; gọi <code>PhanQuyenMenu()</code> ẩn 3 menu của <code>KhachThue</code>; mở màn hình mặc định đúng vai trò; nhúng Form con qua <code>OpenChildForm</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>GUI</strong></td>
+                <td><code>FormChangePassword.cs</code></td>
+                <td>Cho phép cả 3 vai trò đổi mật khẩu tài khoản hiện tại thông qua <code>_currentUser.MaTaiKhoan</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>BLL</strong></td>
+                <td><code>TaiKhoanBLL.cs</code></td>
+                <td>Kiểm tra rỗng, kiểm tra <code>IsActive</code> &amp; <code>SoLanDangNhapSai &gt;= 5</code>, verify hash, tăng/reset số lần sai, kiểm tra mật khẩu mới <code>&gt;= 6</code> ký tự &amp; tạo Salt mới khi đổi mật khẩu.</td>
+              </tr>
+              <tr>
+                <td><strong>DAL</strong></td>
+                <td><code>TaiKhoanDAL.cs</code> &amp; <code>DbHelper.cs</code></td>
+                <td>Gọi 6 Stored Procedure tài khoản qua <code>DbHelper</code>. <code>DbHelper</code> tự dò 5 SQL Server Instance và luôn dùng <code>SqlParameter</code> chống SQL Injection.</td>
+              </tr>
+              <tr>
+                <td><strong>Common</strong></td>
+                <td><code>PasswordHasher.cs</code> &amp; <code>AppConstants.cs</code></td>
+                <td><code>PasswordHasher</code> sinh Salt 16 byte ngẫu nhiên + băm <code>SHA256(salt + password)</code>. <code>AppConstants</code> chuẩn hóa hằng số quyền, trạng thái và bảng giá EVN.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Luồng xử lý chi tiết trong <code>FormMain.cs</code></h3>
+          <pre><code>// 1. Phân quyền menu (PhanQuyenMenu)
+if (_currentUser.QuyenHan == "KhachThue") {
+    mnuQuanLyPhong.Visible = false;
+    mnuQuanLyKhach.Visible = false;
+    mnuBaoCaoThongKe.Visible = false;
+}
+
+// 2. Màn hình mở đầu theo vai trò
+ChuNha    -&gt; new FormBaoCaoThongKe(_currentUser)
+KhachThue -&gt; new FormHoaDonThanhToan(_currentUser)
+QuanLy    -&gt; new FormPhong(_currentUser)
+
+// 3. Cơ chế nhúng form con (OpenChildForm)
+_activeForm?.Close(); _activeForm?.Dispose();
+childForm.TopLevel = false;
+childForm.FormBorderStyle = FormBorderStyle.None;
+childForm.Dock = DockStyle.Fill;
+pnlContent.Controls.Clear();
+pnlContent.Controls.Add(childForm);
+childForm.Show();</code></pre>
+        </div>
+
+        <div class="card">
+          <h3>Bảo mật đăng nhập trong <code>TaiKhoanBLL.cs</code> &amp; <code>PasswordHasher.cs</code></h3>
+          <pre><code>// Đăng nhập an toàn (DangNhap)
+1. Kiểm tra rỗng -&gt; báo nhập đủ user/pass
+2. Gọi _taiKhoanDAL.DangNhap(user) -&gt; sp_DangNhap
+3. Kiểm tra !IsActive || SoLanDangNhapSai &gt;= 5 -&gt; CHẶN
+4. VerifyPassword(matKhau, saltHash, matKhauHash):
+   computed = SHA256(salt + password) -&gt; Base64
+5. Nếu sai: TangSoLanDangNhapSai(maTK) + báo số lần còn lại
+6. Nếu đúng: ResetSoLanDangNhapSai(maTK) + trả TaiKhoanDTO</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DEMO 5 PHUT & VAN DAP -->
+    <section id="demo-va-van-dap" class="section">
+      <div class="section-header">
+        <h2 class="section-title">5. Kịch bản Demo 5 phút &amp; Hỏi đáp Vấn đáp</h2>
+      </div>
+
+      <div class="card">
+        <h3>Kịch bản demo chuẩn không vấp (trên cùng 1 máy)</h3>
+        <ol class="step-list">
+          <li><strong>Mở bằng <code>admin / admin123</code>:</strong> Giới thiệu ngay 4 thẻ KPI, biểu đồ doanh thu 12 tháng và thanh trạng thái <code>Chủ chung cư</code>.</li>
+          <li><strong>Đăng xuất → vào <code>quanly01 / quanly123</code>:</strong> Mở Sơ đồ thẻ phòng → qua <code>Chỉ số điện nước</code> nhập thử số mới để thầy cô thấy tự nhảy tiền EVN 6 bậc → qua <code>Hóa đơn &amp; Thu tiền</code> xem chi tiết khoản thu &amp; in phiếu thu.</li>
+          <li><strong>Đăng xuất → vào <code>khachthue01 / khach123</code>:</strong> Chỉ rõ trên thanh menu chỉ còn 5 mục (3 mục quản trị đã ẩn), tự động lọc chỉ hiện hóa đơn phòng A101, vào <code>Hợp đồng</code> bấm xem nút gửi yêu cầu gia hạn/chấm dứt, vào <code>Yêu cầu &amp; Thông báo</code> gửi 1 phản ánh hoặc chấm sao đánh giá.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>Bộ câu hỏi vấn đáp hay gặp (Chạm để xem đáp án)</h3>
+
+        <details class="qa" open>
+          <summary>1. Tại sao mật khẩu phải dùng SHA-256 kết hợp với Salt ngẫu nhiên mà không lưu MD5 hay SHA-256 thường?</summary>
+          <div class="qa-body">
+            Nếu chỉ hash thẳng (không Salt), hai người đặt cùng mật khẩu sẽ ra cùng 1 chuỗi hash và dễ bị tấn công bằng bảng tra sẵn (Rainbow Table). Em dùng <code>RandomNumberGenerator</code> sinh Salt 16 byte riêng cho mỗi tài khoản, rồi băm <code>SHA256(salt + password)</code> trong <code>PasswordHasher.cs</code>; khi đổi mật khẩu cũng sinh Salt mới.
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>2. Trong <code>FormMain.cs</code>, em dùng kỹ thuật gì để mở các Form chức năng nằm gọn bên trong giao diện chính?</summary>
+          <div class="qa-body">
+            Em viết hàm <code>OpenChildForm(Form childForm)</code>: đóng và gọi <code>Dispose()</code> form đang mở (<code>_activeForm</code>) để giải phóng tài nguyên, sau đó đặt <code>TopLevel = false</code>, <code>FormBorderStyle = FormBorderStyle.None</code>, <code>Dock = DockStyle.Fill</code> và gắn vào <code>pnlContent</code>. Cách này gọn hơn MDI truyền thống và không bị viền cửa sổ thừa.
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>3. App phân quyền 3 chủ thể ở những tầng/chỗ nào?</summary>
+          <div class="qa-body">
+            Phân quyền theo 2 lớp tại GUI dựa trên <code>TaiKhoanDTO.QuyenHan</code>:<br />
+            - <strong>Mức Menu (<code>FormMain.PhanQuyenMenu</code>):</strong> Ẩn 3 menu Phòng, Khách thuê, Báo cáo khi là <code>KhachThue</code>.<br />
+            - <strong>Mức Form con:</strong> Ở <code>FormHopDong</code>, <code>FormChiSoDienNuoc</code>, <code>FormDichVu</code>, <code>FormHoaDonThanhToan</code>, <code>FormYeuCauThongBao</code> kiểm tra vai trò để ẩn các nút sửa/xóa/lập hóa đơn/thu tiền của Quản lý, và lọc dữ liệu theo <code>MaKhachThue</code> / <code>MaPhong</code> của khách đang đăng nhập.
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>4. Nếu mang đồ án sang máy thầy cô có tên SQL Server Instance khác <code>.\MSSQLSERVER01</code> thì <code>DbHelper</code> xử lý thế nào?</summary>
+          <div class="qa-body">
+            Trong constructor tĩnh của <code>DbHelper.cs</code>, hàm <code>InitConnectionString()</code> đọc chuỗi trong <code>App.config</code> trước; nếu không kết nối được, nó tự dò tuần tự 5 instance phổ biến: <code>.\MSSQLSERVER01</code>, <code>localhost</code>, <code>.\SQLEXPRESS</code>, <code>(local)</code>, <code>.</code> với <code>Connect Timeout=2</code> nên chuyển máy rất linh hoạt.
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>5. Tại sao tầng DAL của nhóm lại dùng Stored Procedure + <code>SqlParameter</code> thay vì cộng chuỗi SQL?</summary>
+          <div class="qa-body">
+            Dùng Stored Procedure + <code>SqlParameter</code> giúp: (1) Chống hoàn toàn lỗi bảo mật <strong>SQL Injection</strong>, (2) Tách bạch xử lý dữ liệu phức tạp (như Transaction lập hợp đồng đồng bộ 3 bảng <code>HopDong</code>–<code>KhachThue</code>–<code>Phong</code> hay xác nhận thanh toán tự đổi trạng thái hóa đơn) về SQL Server để đảm bảo toàn vẹn dữ liệu.
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>6. Vì sao khi chưa chốt chỉ số điện nước hoặc còn nợ tiền thì hệ thống báo chặn?</summary>
+          <div class="qa-body">
+            Đó là ràng buộc nghiệp vụ đặt ở tầng BLL: <code>HoaDonThanhToanBLL.LapHoaDonThang</code> bắt buộc phải đọc được chỉ số công tơ tháng/năm của phòng mới tính được điện bậc thang EVN &amp; nước; còn <code>HopDongBLL.ChamDutHopDong</code> kiểm tra toàn bộ hóa đơn của phòng, nếu còn <code>ChuaThanhToan</code> hoặc <code>QuaHan</code> thì chặn thanh lý để tránh thất thoát công nợ.
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Cẩm nang Training — An Cư Management (.NET 10 WinForms) · Nhóm 2 D19CNPM3
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Phóng to ảnh">
+    <div class="lightbox-bar">
+      <span class="lightbox-title" id="lightboxTitle">Chi tiết màn hình</span>
+      <button class="lightbox-close" id="lightboxClose" type="button">Đóng ✕</button>
+    </div>
+    <div class="lightbox-body" id="lightboxBody">
+      <img id="lightboxImg" src="" alt="Ảnh phóng to" />
+    </div>
+  </div>
+
+  <button class="to-top" id="toTopBtn" type="button">↑ Đầu trang</button>
+  <script src="./js/app.js"></script>
+</body>
+</html>
