@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>An Cư Management — Ôn thi Vấn đáp Giao diện &amp; Nghiệp vụ</title>
+  <title>Nguyễn Thành Nam (24810310230) — Ôn thi Vấn đáp .NET</title>
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
@@ -11,785 +11,324 @@
     <div class="topbar-inner">
       <div class="brand-row">
         <div>
-          <h1 class="brand-title">An Cư Management — Ôn thi Vấn đáp</h1>
-          <span class="brand-sub">Tập trung giao diện · Tương tác 2 bên · Vị trí Form trong src</span>
+          <h1 class="brand-title">Nguyễn Thành Nam — 24810310230</h1>
+          <span class="brand-sub">Hardcore phần chấm riêng: 3 Form · Phân quyền · Full SQL &amp; ADO.NET</span>
         </div>
-        <span class="progress-pill" id="progressPill">Đã ôn: 0/8</span>
+        <span class="progress-pill" id="progressPill">Đã ôn: 0/4</span>
       </div>
       <nav class="nav-pills" aria-label="Điều hướng nhanh">
-        <a class="nav-pill active" href="#tong-quan">Tổng quan</a>
-        <a class="nav-pill" href="#phan-cua-nam">Phần của Nam (Trọng tâm)</a>
-        <a class="nav-pill" href="#nam-database">Cách lấy Database</a>
-        <a class="nav-pill" href="#ban-do-form">Vị trí 12 Form</a>
-        <a class="nav-pill" href="#tuong-tac">Quản lý ↔ Khách</a>
-        <a class="nav-pill" href="#tinh-huong-bay">Câu hỏi bẫy</a>
+        <a class="nav-pill active" href="#pham-vi">Phạm vi của Nam</a>
+        <a class="nav-pill" href="#ba-form">3 Form &amp; Ảnh</a>
+        <a class="nav-pill" href="#database-sql">Full SQL &amp; Lấy DB</a>
+        <a class="nav-pill" href="#van-dap-nam">Vấn đáp Nam</a>
+        <a class="nav-pill" href="#vi-tri-12-form">Vị trí 12 Form</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <!-- HERO -->
-    <section id="tong-quan" class="hero">
-      <h1>App Quản lý Chung cư An Cư làm được gì?</h1>
+    <section id="pham-vi" class="hero">
+      <h1>Phần chấm riêng của Nguyễn Thành Nam</h1>
       <p>
-        Đây là phần mềm quản lý vận hành chung cư kết nối chung 1 CSDL SQL Server cho <strong>3 đối tượng</strong>:
-        <strong>Chủ nhà</strong>, <strong>Quản lý</strong> và <strong>Khách thuê</strong>. Khi bên Quản lý thay đổi dữ liệu (lập hợp đồng, chốt điện nước, lập hóa đơn, xử lý báo hỏng...), bên Khách thuê đăng nhập vào sẽ nhìn thấy ngay kết quả mới nhất — và ngược lại.
+        Vai trò: <strong>Nhóm trưởng</strong>. Phụ trách toàn bộ <strong>Database SQL Server</strong> (13 bảng, 3 Triggers, 35 Stored Procedures),
+        tầng kết nối <strong>ADO.NET (<code>DbHelper</code>)</strong>, bảo mật mật khẩu <strong>SHA-256 + Salt</strong>,
+        và toàn bộ phân hệ <strong>UC1: Đăng nhập, Phân quyền 3 vai trò, Đổi mật khẩu</strong>.
       </p>
       <div class="hero-accounts">
         <div class="acc-chip">
-          <strong>1. Chủ nhà</strong> (xem báo cáo, toàn quyền)<br />
-          User: <code>admin</code> · Pass: <code>admin123</code><br />
-          Mở lên là vào: <strong>Dashboard &amp; Báo cáo</strong>
+          <strong>Chủ nhà (ChuNha)</strong><br />
+          <code>admin</code> / <code>admin123</code><br />
+          Mở sẵn: <strong>Dashboard</strong> (8 menu)
         </div>
         <div class="acc-chip">
-          <strong>2. Quản lý</strong> (vận hành hàng ngày)<br />
-          User: <code>quanly01</code> · Pass: <code>quanly123</code><br />
-          Mở lên là vào: <strong>Danh mục phòng</strong>
+          <strong>Quản lý (QuanLy)</strong><br />
+          <code>quanly01</code> / <code>quanly123</code><br />
+          Mở sẵn: <strong>Danh mục phòng</strong> (8 menu)
         </div>
         <div class="acc-chip">
-          <strong>3. Khách thuê</strong> (chỉ xem phòng mình)<br />
-          User: <code>khachthue01</code> · Pass: <code>khach123</code><br />
-          Mở lên là vào: <strong>Hóa đơn &amp; Thu tiền</strong>
+          <strong>Khách thuê (KhachThue)</strong><br />
+          <code>khachthue01</code> / <code>khach123</code><br />
+          Mở sẵn: <strong>Hóa đơn riêng</strong> (5 menu)
         </div>
       </div>
     </section>
 
-    <!-- SO SANH NHANH 3 VAI TRO -->
-    <section class="section">
+    <!-- 1. 3 FORM CUA NAM VA ANH CHUP -->
+    <section id="ba-form" class="section">
       <div class="section-header">
-        <h2 class="section-title">Nhìn vào thanh Menu để phân biệt 3 vai trò</h2>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <span class="badge badge-chunha">Chủ chung cư (admin)</span>
-          <p>Thấy <strong>đủ 8 mục menu</strong>. Vào thẳng màn hình thống kê doanh thu, tỷ lệ lấp đầy, công nợ. Không nhập báo hỏng thay khách.</p>
-        </div>
-        <div class="card">
-          <span class="badge badge-quanly">Quản lý tòa nhà (quanly01)</span>
-          <p>Cũng thấy <strong>đủ 8 mục menu</strong>. Làm toàn bộ việc thu chi, phòng, khách, hợp đồng, điện nước, xử lý sự cố và đăng thông báo.</p>
-        </div>
-        <div class="card">
-          <span class="badge badge-khach">Cư dân / Khách thuê (khachthue01)</span>
-          <p>Chỉ thấy <strong>5 mục menu</strong> — hệ thống tự ẩn 3 menu: <strong>Quản lý phòng</strong>, <strong>Quản lý khách thuê</strong>, <strong>Báo cáo thống kê</strong>. Mọi bảng đều tự lọc chỉ hiện đúng phòng của mình.</p>
-        </div>
+        <h2 class="section-title">1. 3 Form của Nam &amp; Cách trả lời khi thầy cô chỉ vào màn hình</h2>
       </div>
 
-      <div class="shot-grid two-col">
-        <div class="shot-box">
-          <div class="shot-caption"><span>Chủ nhà: Đủ 8 menu, mở Dashboard</span><span class="zoom-hint">Chạm để phóng to</span></div>
-          <img src="./assets/screenshots/01-auth/02-main-chunha.png" alt="Giao diện Chủ nhà" data-title="Chủ nhà - 8 menu & Dashboard" loading="lazy" />
+      <article class="card">
+        <div class="flow-head">
+          <div>
+            <span class="badge badge-nam">Mở Visual Studio: AnCuManagement.GUI\Forms\</span>
+            <h3>Vị trí 3 Form trực tiếp làm</h3>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="n1" /> Đã nhớ</label>
         </div>
-        <div class="shot-box">
-          <div class="shot-caption"><span>Khách thuê: Ẩn 3 menu, mở Hóa đơn phòng mình</span><span class="zoom-hint">Chạm để phóng to</span></div>
-          <img src="./assets/screenshots/01-auth/04-main-khachthue.png" alt="Giao diện Khách thuê" data-title="Khách thuê - 5 menu & Hóa đơn riêng" loading="lazy" />
-        </div>
-      </div>
-    </section>
-
-    <!-- PHAN TRONG TAM CHAM RIENG CUA NGUYEN THANH NAM -->
-    <section id="phan-cua-nam" class="section">
-      <div class="section-header">
-        <h2 class="section-title">1. Phần chấm riêng của Nguyễn Thành Nam (24810310230)</h2>
-      </div>
-
-      <div class="card">
-        <span class="badge badge-nam">Nhóm trưởng · Làm Đăng nhập, Phân quyền 3 vai trò, Đổi mật khẩu &amp; Hạ tầng kết nối Database</span>
         <div class="callout nam">
-          <strong>Nếu thầy cô hỏi "Trong đồ án này em làm màn hình nào, chỉ trong source code cho thầy xem":</strong><br />
-          Bạn mở Visual Studio → thư mục <code>AnCuManagement.GUI\Forms\</code> và chỉ đúng <strong>3 Form của mình</strong>:<br />
-          1. <code>FormLogin.cs</code> — Màn hình Đăng nhập (xác thực 3 vai trò)<br />
-          2. <code>FormMain.cs</code> — Khung chính chứa Menu trên cùng + Vùng nội dung giữa + Thanh trạng thái dưới đáy<br />
-          3. <code>FormChangePassword.cs</code> — Hộp thoại Đổi mật khẩu<br />
-          <em>(Và phần xử lý tài khoản &amp; kết nối SQL cho 3 Form này nằm ở <code>BLL\TaiKhoanBLL.cs</code>, <code>DAL\TaiKhoanDAL.cs</code>, <code>DAL\DbHelper.cs</code>, <code>Common\PasswordHasher.cs</code>.)</em>
+          1. <code>AnCuManagement.GUI\Forms\FormLogin.cs</code> — Màn hình Đăng nhập<br />
+          2. <code>AnCuManagement.GUI\Forms\FormMain.cs</code> — Khung chính (Menu trên cùng + Vùng giữa + Thanh trạng thái dưới đáy)<br />
+          3. <code>AnCuManagement.GUI\Forms\FormChangePassword.cs</code> — Hộp thoại Đổi mật khẩu
         </div>
 
-        <h3>Thầy cô chỉ vào từng chỗ trên 3 Form của Nam → Giải thích bằng lời như thế nào?</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Vị trí thầy cô chỉ chuột trên màn hình</th>
-                <th>Trả lời ngắn gọn, dễ hiểu</th>
-                <th>Vị trí file trong Visual Studio</th>
+                <th>Thầy cô chỉ chuột vào đâu?</th>
+                <th>Trả lời gọn, trúng ý</th>
+                <th>File trong src</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Màn hình Đăng nhập (khung User/Pass &amp; nút Đăng nhập)</strong></td>
-                <td>Kiểm tra tài khoản có tồn tại và có bị khóa không. Mật khẩu được băm 1 chiều (SHA-256 + Salt ngẫu nhiên) trước khi đối chiếu, <strong>sai 5 lần liên tiếp tự khóa tài khoản</strong>. Đúng thì truyền thông tin người dùng sang cửa sổ chính.</td>
-                <td><code>AnCuManagement.GUI\Forms\FormLogin.cs</code><br /><code>AnCuManagement.BLL\TaiKhoanBLL.cs</code></td>
+                <td><strong>Ô User, Pass &amp; nút Đăng nhập</strong></td>
+                <td>Kiểm tra tài khoản có tồn tại và có bị khóa không. Băm mật khẩu nhập vào (SHA-256 + Salt) để đối chiếu với Database. <strong>Sai 5 lần liên tiếp tự khóa tài khoản</strong>. Đúng thì truyền thông tin người dùng sang <code>FormMain</code>.</td>
+                <td><code>FormLogin.cs</code><br /><code>TaiKhoanBLL.cs</code></td>
               </tr>
               <tr>
-                <td><strong>Thanh Menu trên cùng của Form chính</strong></td>
-                <td>Hệ thống nhìn vào quyền hạn của người vừa đăng nhập để tự ẩn/hiện menu: <strong>Chủ nhà &amp; Quản lý thấy đủ 8 menu</strong>; còn <strong>Khách thuê bị ẩn 3 menu</strong> (Quản lý phòng, Quản lý khách thuê, Báo cáo thống kê).</td>
-                <td><code>AnCuManagement.GUI\Forms\FormMain.cs</code></td>
+                <td><strong>Thanh Menu trên cùng</strong></td>
+                <td>Nhìn quyền của người đăng nhập để ẩn/hiện menu: <strong>Chủ nhà &amp; Quản lý thấy đủ 8 menu</strong>; <strong>Khách thuê bị ẩn 3 menu</strong> (Quản lý phòng, Quản lý khách thuê, Báo cáo thống kê).</td>
+                <td><code>FormMain.cs</code></td>
               </tr>
               <tr>
-                <td><strong>Màn hình tự mở ngay sau khi đăng nhập</strong></td>
-                <td>Tùy vai trò mà mở sẵn màn hình đúng nhu cầu: Chủ nhà mở <em>Dashboard</em>, Quản lý mở <em>Danh mục phòng</em>, Khách thuê mở ngay <em>Hóa đơn phòng mình</em>.</td>
-                <td><code>AnCuManagement.GUI\Forms\FormMain.cs</code></td>
+                <td><strong>Màn hình mở đầu ngay khi vào app</strong></td>
+                <td>Chủ nhà mở <em>Dashboard</em>, Quản lý mở <em>Danh mục phòng</em>, Khách thuê mở ngay <em>Hóa đơn phòng mình</em>.</td>
+                <td><code>FormMain.cs</code></td>
               </tr>
               <tr>
-                <td><strong>Vùng trắng ở giữa (khi bấm chuyển từ Menu này sang Menu khác)</strong></td>
-                <td>Bấm menu nào thì đóng màn hình con cũ, nhúng gọn màn hình mới vào đúng vùng giữa của cửa sổ chính (không mở nhiều cửa sổ rời rạc) và tô đậm mục menu đang mở.</td>
-                <td><code>AnCuManagement.GUI\Forms\FormMain.cs</code></td>
+                <td><strong>Vùng giữa khi bấm chuyển Menu</strong></td>
+                <td>Đóng form con cũ, nhúng gọn form mới vào đúng vùng giữa của <code>FormMain</code> (không bật nhiều cửa sổ rời) và tô đậm menu đang chọn.</td>
+                <td><code>FormMain.cs</code></td>
               </tr>
               <tr>
-                <td><strong>Thanh trạng thái dưới đáy (Người dùng, Vai trò, Thời gian)</strong></td>
-                <td>Hiển thị họ tên + vai trò thật lấy từ Database của tài khoản đang đăng nhập và đồng hồ chạy theo thời gian thực.</td>
-                <td><code>AnCuManagement.GUI\Forms\FormMain.cs</code></td>
+                <td><strong>Thanh trạng thái dưới đáy</strong></td>
+                <td>Hiện Họ tên + Vai trò lấy từ Database của tài khoản đang đăng nhập và đồng hồ chạy theo thời gian thực.</td>
+                <td><code>FormMain.cs</code></td>
               </tr>
               <tr>
-                <td><strong>Menu Hệ thống → Đổi mật khẩu / Đăng xuất</strong></td>
-                <td>Cả 3 vai trò tự đổi mật khẩu (phải nhập đúng mật khẩu cũ, mật khẩu mới ít nhất 6 ký tự và xác nhận khớp). Bấm <strong>Đăng xuất</strong> thì đóng Form chính, xóa ô mật khẩu và quay về màn hình Đăng nhập.</td>
-                <td><code>AnCuManagement.GUI\Forms\FormChangePassword.cs</code><br /><code>AnCuManagement.GUI\Forms\FormLogin.cs</code></td>
+                <td><strong>Hệ thống → Đổi mật khẩu / Đăng xuất</strong></td>
+                <td>Kiểm tra đúng mật khẩu cũ, mật khẩu mới <code>&gt;= 6</code> ký tự, xác nhận khớp rồi sinh Salt mới lưu xuống Database. Bấm Đăng xuất thì đóng <code>FormMain</code>, xóa ô mật khẩu và hiện lại <code>FormLogin</code>.</td>
+                <td><code>FormChangePassword.cs</code><br /><code>FormLogin.cs</code></td>
               </tr>
             </tbody>
           </table>
         </div>
-      </div>
+      </article>
 
-      <!-- CACH DATABASE DUOC LAY RA TRONG PHAN CUA NAM -->
-      <div id="nam-database" class="card">
-        <h3>Cách phần của Nam lấy &amp; ghi dữ liệu Database (Từ SQL Server lên Form)</h3>
-        <p class="section-desc">
-          Nếu thầy cô hỏi <em>"Dữ liệu đăng nhập / quyền hạn / đổi mật khẩu lấy từ Database ra bằng cách nào, chạy qua những file nào?"</em>, bạn trả lời đúng theo <strong>4 bước</strong> sau:
-        </p>
-
-        <div class="pipeline">
-          <div class="pipe-step">
-            <span class="pipe-num">Bước 1 · Cấu hình &amp; Mở kết nối SQL</span>
-            <h4><code>GUI\App.config</code> → <code>DAL\DbHelper.cs</code></h4>
-            <ul>
-              <li><code>App.config</code> giữ chuỗi kết nối tới máy chủ <code>.\MSSQLSERVER01</code>, database <code>QuanLyChungCuAnCu</code>.</li>
-              <li><code>DbHelper.cs</code> (do Nam viết) đọc chuỗi đó trước; nếu sang máy thầy cô khác tên SQL Server, nó tự dò lần lượt <code>.\MSSQLSERVER01</code>, <code>localhost</code>, <code>.\SQLEXPRESS</code>, <code>(local)</code>, <code>.</code> để kết nối được ngay.</li>
-            </ul>
-          </div>
-
-          <div class="pipe-step">
-            <span class="pipe-num">Bước 2 · Tầng DAL gọi Stored Procedure</span>
-            <h4><code>DAL\TaiKhoanDAL.cs</code> → SQL Server bảng <code>TaiKhoan</code></h4>
-            <ul>
-              <li>Không cộng chuỗi SQL trực tiếp mà gọi <strong>Stored Procedure</strong> qua <code>DbHelper</code> với tham số an toàn chống SQL Injection:</li>
-              <li><strong>Đăng nhập:</strong> gọi <code>sp_DangNhap</code> đọc 1 dòng từ bảng <code>TaiKhoan</code> (tìm theo Tên đăng nhập hoặc SĐT), trả về bảng dữ liệu chứa <em>Họ tên, Quyền hạn, Mật khẩu đã băm, Salt, Số lần sai, Trạng thái khóa</em>.</li>
-              <li><strong>Khóa / mở / đổi mật khẩu:</strong> gọi <code>sp_TangSoLanDangNhapSai</code> (đến lần 5 tự khóa), <code>sp_ResetSoLanDangNhapSai</code>, hoặc <code>sp_DoiMatKhau</code> để ghi xuống bảng <code>TaiKhoan</code>.</li>
-            </ul>
-          </div>
-
-          <div class="pipe-step">
-            <span class="pipe-num">Bước 3 · Tầng BLL kiểm tra &amp; đóng gói DTO</span>
-            <h4><code>BLL\TaiKhoanBLL.cs</code> + <code>Common\PasswordHasher.cs</code></h4>
-            <ul>
-              <li>Kiểm tra rỗng, kiểm tra tài khoản có đang bị khóa do sai quá 5 lần không.</li>
-              <li>Lấy <code>SaltHash</code> từ Database + mật khẩu người dùng gõ → băm bằng <code>SHA-256</code> rồi so khớp với <code>MatKhauHash</code> trong Database.</li>
-              <li>Đúng mật khẩu thì đóng gói thông tin dòng đó (Mã TK, Họ tên, Quyền hạn <code>ChuNha/QuanLy/KhachThue</code>, <code>MaKhachThue</code>) vào đối tượng <code>TaiKhoanDTO</code> gửi lên Form.</li>
-            </ul>
-          </div>
-
-          <div class="pipe-step">
-            <span class="pipe-num">Bước 4 · Đẩy lên 3 Form của Nam</span>
-            <h4><code>FormLogin.cs</code> → <code>FormMain.cs</code> → <code>FormChangePassword.cs</code></h4>
-            <ul>
-              <li><code>FormLogin</code> nhận <code>TaiKhoanDTO</code> xong → truyền thẳng đối tượng này vào <code>FormMain</code>.</li>
-              <li><code>FormMain</code> đọc <code>HoTen</code> và <code>QuyenHan</code> để hiện dưới thanh trạng thái, ẩn/hiện menu đúng vai trò, và truyền tiếp thông tin người dùng sang các Form chức năng khác (để Form Khách thuê biết lọc đúng phòng của khách đó) hoặc sang <code>FormChangePassword</code>.</li>
-            </ul>
-          </div>
+      <div class="shot-grid two-col">
+        <div class="shot-box">
+          <div class="shot-caption"><span>FormLogin.cs — Đăng nhập 3 vai trò</span><span class="zoom-hint">Chạm để phóng to</span></div>
+          <img src="./assets/screenshots/01-auth/01-login.png" alt="FormLogin" data-title="FormLogin.cs - Đăng nhập" loading="lazy" />
         </div>
-      </div>
-
-      <div class="card">
-        <h3>Câu hỏi vấn đáp thầy cô hay hỏi riêng Nam (Chạm để xem gợi ý trả lời)</h3>
-
-        <details class="qa" open>
-          <summary>1. Nếu đổi tài khoản từ Quản lý sang Khách thuê trên cùng một máy thì dữ liệu có đồng bộ với nhau không?</summary>
-          <div class="qa-body">
-            Dạ có, vì tất cả vai trò đều đọc và ghi chung vào một Cơ sở dữ liệu SQL Server (<code>QuanLyChungCuAnCu</code>). Quản lý lưu hóa đơn hay cập nhật sự cố ở phiên này xong, đăng xuất sang tài khoản Khách thuê sẽ thấy ngay dữ liệu mới nhất từ SQL Server.
-          </div>
-        </details>
-
-        <details class="qa">
-          <summary>2. Trong phần của Nam dùng cách gì để lấy dữ liệu từ SQL Server ra? (DataReader, DataAdapter hay Entity Framework?)</summary>
-          <div class="qa-body">
-            Nhóm em dùng <strong>ADO.NET thuần</strong> trong file <code>AnCuManagement.DAL\DbHelper.cs</code> (<code>SqlConnection</code>, <code>SqlCommand</code> loại <code>StoredProcedure</code> và <code>SqlDataAdapter</code> đổ ra <code>DataTable</code>), sau đó tầng BLL chuyển dữ liệu bảng thành đối tượng <code>TaiKhoanDTO</code> đưa lên Form.
-          </div>
-        </details>
-
-        <details class="qa">
-          <summary>3. Nếu mang sang máy thầy cô có tên SQL Server khác (ví dụ localhost hoặc SQLEXPRESS) thì app có chạy được không?</summary>
-          <div class="qa-body">
-            Dạ chạy được ạ. Trong <code>AnCuManagement.DAL\DbHelper.cs</code>, em viết phần tự dò tuần tự qua 5 tên máy chủ phổ biến (<code>.\MSSQLSERVER01</code>, <code>localhost</code>, <code>.\SQLEXPRESS</code>, <code>(local)</code>, <code>.</code>) nên gặp instance nào có database <code>QuanLyChungCuAnCu</code> là tự kết nối.
-          </div>
-        </details>
-
-        <details class="qa">
-          <summary>4. Khi Quản lý thêm một khách thuê mới và tích "Tự động tạo tài khoản", bên khách đăng nhập bằng gì?</summary>
-          <div class="qa-body">
-            Khách đăng nhập bằng <strong>Tên đăng nhập là Số điện thoại</strong> vừa nhập (nếu trống SĐT thì dùng CCCD), và <strong>Mật khẩu mặc định là 6 số cuối của CCCD</strong>. Sau khi vào app, khách vào <em>Hệ thống → Đổi mật khẩu</em> (<code>FormChangePassword.cs</code>) để đổi mật khẩu riêng.
-          </div>
-        </details>
-
-        <details class="qa">
-          <summary>5. Tại sao cùng là Form Hợp đồng, Hóa đơn, Điện nước mà Quản lý thấy nhiều nút hơn Khách thuê?</summary>
-          <div class="qa-body">
-            Để tránh lặp giao diện, <code>FormMain</code> truyền thông tin tài khoản (<code>TaiKhoanDTO</code>) xuống cho từng Form con khi mở. Nếu quyền là Khách thuê thì Form con tự ẩn các nút thêm/sửa/xóa/thu tiền và dùng <code>MaKhachThue</code> để lọc đúng phòng khách đó đang ở.
-          </div>
-        </details>
-
-        <details class="qa">
-          <summary>6. Mật khẩu trong bảng TaiKhoan có đọc ra được không?</summary>
-          <div class="qa-body">
-            Không đọc ra được mật khẩu gốc ạ, vì bảng <code>TaiKhoan</code> lưu mật khẩu đã băm 1 chiều SHA-256 kèm theo một chuỗi muối ngẫu nhiên (<code>SaltHash</code>) riêng từng tài khoản do <code>AnCuManagement.Common\PasswordHasher.cs</code> tạo ra.
-          </div>
-        </details>
+        <div class="shot-box">
+          <div class="shot-caption"><span>FormChangePassword.cs — Đổi mật khẩu</span><span class="zoom-hint">Chạm để phóng to</span></div>
+          <img src="./assets/screenshots/01-auth/05-doimatkhau.png" alt="FormChangePassword" data-title="FormChangePassword.cs - Đổi mật khẩu" loading="lazy" />
+        </div>
+        <div class="shot-box">
+          <div class="shot-caption"><span>FormMain.cs — Góc nhìn Chủ nhà (8 menu)</span><span class="zoom-hint">Chạm để phóng to</span></div>
+          <img src="./assets/screenshots/01-auth/02-main-chunha.png" alt="FormMain Chủ nhà" data-title="FormMain.cs - Chủ nhà" loading="lazy" />
+        </div>
+        <div class="shot-box">
+          <div class="shot-caption"><span>FormMain.cs — Góc nhìn Khách thuê (ẩn 3 menu)</span><span class="zoom-hint">Chạm để phóng to</span></div>
+          <img src="./assets/screenshots/01-auth/04-main-khachthue.png" alt="FormMain Khách thuê" data-title="FormMain.cs - Khách thuê" loading="lazy" />
+        </div>
       </div>
     </section>
 
-    <!-- BAN DO VI TRI 12 FORM TRONG SRC -->
-    <section id="ban-do-form" class="section">
+    <!-- 2. FULL SQL & CACH LAY DATABASE -->
+    <section id="database-sql" class="section">
       <div class="section-header">
-        <h2 class="section-title">2. Thầy cô chỉ vào màn hình → Nằm ở đâu trong Source Code?</h2>
+        <h2 class="section-title">2. Full SQL Server &amp; Cách lấy Database lên Form</h2>
       </div>
-      <p class="section-desc">
-        Tất cả 12 màn hình đều nằm trong project <code>AnCuManagement.GUI</code> → thư mục <code>Forms\</code>. Gõ tên màn hình hoặc menu vào ô dưới để tra nhanh:
-      </p>
 
-      <div class="card">
-        <input class="search-input" id="mapSearch" type="search" placeholder="Tìm nhanh: phòng, hợp đồng, hóa đơn, báo hỏng, Nam, Tiến..." />
+      <article class="card">
+        <div class="flow-head">
+          <div>
+            <span class="badge badge-nam">00_TaoMoi_ToanBo_CSDL.sql</span>
+            <h3>Tổng quan phần SQL Server Nam thiết kế cho cả nhóm</h3>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="n2" /> Đã nhớ</label>
+        </div>
+        <p>
+          File <code>00_TaoMoi_ToanBo_CSDL.sql</code> tạo toàn bộ CSDL <code>QuanLyChungCuAnCu</code> gồm <strong>13 bảng</strong>, <strong>3 Triggers</strong> và <strong>35 Stored Procedures</strong>:
+        </p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Màn hình đang mở / Menu bấm vào</th>
-                <th>Vị trí file trong Source Code</th>
-                <th>Người làm</th>
-                <th>Xem chi tiết</th>
+                <th>Thành phần SQL</th>
+                <th>Số lượng &amp; Vai trò chính</th>
               </tr>
             </thead>
-            <tbody id="formMapBody">
+            <tbody>
               <tr>
-                <td><strong>Đăng nhập</strong> (chạy app lên là thấy)</td>
-                <td><code>AnCuManagement.GUI\Forms\FormLogin.cs</code></td>
-                <td><span class="badge badge-nam">Nguyễn Thành Nam</span></td>
-                <td><a class="jump-link" href="#case-1">Tình huống 1 →</a></td>
+                <td><strong>13 Bảng dữ liệu</strong></td>
+                <td><code>TaiKhoan</code> (đăng nhập &amp; phân quyền), <code>ToaNha</code>, <code>Phong</code>, <code>ThietBiPhong</code>, <code>KhachThue</code>, <code>HopDong</code>, <code>DichVu</code>, <code>ChiSoDienNuoc</code>, <code>HoaDon</code>, <code>ChiTietHoaDon</code>, <code>ThanhToan</code>, <code>YeuCau</code>, <code>ThongBao</code>.</td>
               </tr>
               <tr>
-                <td><strong>Khung chính chứa Menu &amp; Thanh trạng thái</strong></td>
-                <td><code>AnCuManagement.GUI\Forms\FormMain.cs</code></td>
-                <td><span class="badge badge-nam">Nguyễn Thành Nam</span></td>
-                <td><a class="jump-link" href="#phan-cua-nam">Phần của Nam →</a></td>
+                <td><strong>3 Triggers</strong></td>
+                <td>Tự động cập nhật trạng thái phòng khi thêm/thanh lý hợp đồng và tự tính tổng tiền hóa đơn khi có chi tiết hóa đơn.</td>
               </tr>
               <tr>
-                <td>Hệ thống → <strong>Đổi mật khẩu</strong></td>
-                <td><code>AnCuManagement.GUI\Forms\FormChangePassword.cs</code></td>
-                <td><span class="badge badge-nam">Nguyễn Thành Nam</span></td>
-                <td><a class="jump-link" href="#case-1">Tình huống 1 →</a></td>
-              </tr>
-              <tr>
-                <td>Quản lý phòng → <strong>Danh mục phòng</strong></td>
-                <td><code>AnCuManagement.GUI\Forms\FormPhong.cs</code></td>
-                <td>Thành Đạt</td>
-                <td><a class="jump-link" href="#case-2">Tình huống 2 →</a></td>
-              </tr>
-              <tr>
-                <td>Quản lý phòng → <strong>Thiết bị &amp; Tiện nghi</strong></td>
-                <td><code>AnCuManagement.GUI\Forms\FormThietBiPhong.cs</code></td>
-                <td>Thành Đạt</td>
-                <td><a class="jump-link" href="#case-2">Tình huống 2 →</a></td>
-              </tr>
-              <tr>
-                <td>Quản lý khách thuê → <strong>Hồ sơ cư dân</strong></td>
-                <td><code>AnCuManagement.GUI\Forms\FormKhachThue.cs</code></td>
-                <td>Thành Đạt</td>
-                <td><a class="jump-link" href="#case-3">Tình huống 3 →</a></td>
-              </tr>
-              <tr>
-                <td>Hợp đồng → <strong>Hợp đồng thuê nhà</strong></td>
-                <td><code>AnCuManagement.GUI\Forms\FormHopDong.cs</code></td>
-                <td>Ngọc Quyền</td>
-                <td><a class="jump-link" href="#case-4">Tình huống 4 →</a></td>
-              </tr>
-              <tr>
-                <td>Điện nước &amp; Dịch vụ → <strong>Chỉ số điện nước</strong></td>
-                <td><code>AnCuManagement.GUI\Forms\FormChiSoDienNuoc.cs</code></td>
-                <td>Ngọc Quyền</td>
-                <td><a class="jump-link" href="#case-5">Tình huống 5 →</a></td>
-              </tr>
-              <tr>
-                <td>Điện nước &amp; Dịch vụ → <strong>Bảng giá dịch vụ</strong></td>
-                <td><code>AnCuManagement.GUI\Forms\FormDichVu.cs</code></td>
-                <td>Ngọc Quyền</td>
-                <td><a class="jump-link" href="#case-5">Tình huống 5 →</a></td>
-              </tr>
-              <tr>
-                <td>Hóa đơn &amp; Thanh toán → <strong>Hóa đơn &amp; Thu tiền</strong></td>
-                <td><code>AnCuManagement.GUI\Forms\FormHoaDonThanhToan.cs</code></td>
-                <td>Văn Tiến</td>
-                <td><a class="jump-link" href="#case-6">Tình huống 6 →</a></td>
-              </tr>
-              <tr>
-                <td>Yêu cầu &amp; Thông báo → <strong>Báo hỏng &amp; Thông báo</strong></td>
-                <td><code>AnCuManagement.GUI\Forms\FormYeuCauThongBao.cs</code></td>
-                <td>Văn Tiến</td>
-                <td><a class="jump-link" href="#case-7">Tình huống 7 →</a></td>
-              </tr>
-              <tr>
-                <td>Báo cáo thống kê → <strong>Dashboard &amp; Báo cáo</strong></td>
-                <td><code>AnCuManagement.GUI\Forms\FormBaoCaoThongKe.cs</code></td>
-                <td>Văn Tiến</td>
-                <td><a class="jump-link" href="#case-8">Tình huống 8 →</a></td>
+                <td><strong>35 Stored Procedures</strong></td>
+                <td>Toàn bộ thao tác thêm/sửa/xóa/tìm kiếm/báo cáo của 12 Form đều gọi qua Stored Procedure (không viết câu SQL nối chuỗi trên C#).</td>
               </tr>
             </tbody>
           </table>
         </div>
-      </div>
-    </section>
-
-    <!-- TUONG TAC 2 BEN: QUAN LY LAM GI <-> KHACH THUE THAY GI -->
-    <section id="tuong-tac" class="section">
-      <div class="section-header">
-        <h2 class="section-title">3. Khi Quản lý bấm thao tác → Hệ thống đổi gì &amp; Khách thấy gì?</h2>
-      </div>
-      <p class="section-desc">
-        Mỗi mục dưới đây tóm tắt đúng 3 ý để trả lời ngay khi thầy cô chỉ vào màn hình. Chạm vào ảnh để phóng to đọc rõ số thứ tự từng nút bấm.
-      </p>
-
-      <div class="filter-bar">
-        <span class="filter-label">Lọc nhanh theo vai trò:</span>
-        <button class="filter-btn active" data-filter="all">Tất cả</button>
-        <button class="filter-btn" data-filter="chunha">Chủ nhà</button>
-        <button class="filter-btn" data-filter="quanly">Quản lý</button>
-        <button class="filter-btn" data-filter="khachthue">Khách thuê</button>
-      </div>
-
-      <!-- CASE 1 -->
-      <article id="case-1" class="card" data-roles="chunha,quanly,khachthue">
-        <div class="flow-head">
-          <div>
-            <span class="badge badge-nam">Phần của Nam</span>
-            <span class="badge badge-chunha">Chủ nhà</span>
-            <span class="badge badge-quanly">Quản lý</span>
-            <span class="badge badge-khach">Khách thuê</span>
-            <h3>Tình huống 1: Đăng nhập &amp; Đổi mật khẩu</h3>
-          </div>
-          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="c1" /> Đã nhớ</label>
-        </div>
-        <span class="src-path">Vị trí src: <code>AnCuManagement.GUI\Forms\FormLogin.cs</code> · <code>FormMain.cs</code> · <code>FormChangePassword.cs</code></span>
-
-        <div class="io-grid">
-          <div class="io-box do">
-            <h4>👤 Người dùng bấm gì?</h4>
-            <ul>
-              <li>Nhập tài khoản + mật khẩu rồi bấm <strong>Đăng nhập</strong>.</li>
-              <li>Vào xong có thể bấm <strong>Hệ thống → Đổi mật khẩu</strong> hoặc <strong>Đăng xuất</strong>.</li>
-            </ul>
-          </div>
-          <div class="io-box sys">
-            <h4>⚙️ Hệ thống xử lý gì?</h4>
-            <ul>
-              <li>Kiểm tra đúng tên đăng nhập và mật khẩu đã mã hóa; nếu <strong>nhập sai liên tiếp 5 lần</strong> thì tự động khóa tài khoản.</li>
-              <li>Nhận diện tài khoản thuộc quyền nào (Chủ nhà / Quản lý / Khách thuê) để mở giao diện tương ứng.</li>
-            </ul>
-          </div>
-          <div class="io-box see">
-            <h4>👀 Kết quả nhìn thấy</h4>
-            <ul>
-              <li><strong>Chủ nhà:</strong> Vào thẳng <em>Dashboard &amp; Báo cáo</em>, đủ 8 menu.</li>
-              <li><strong>Quản lý:</strong> Vào thẳng <em>Danh mục phòng</em>, đủ 8 menu.</li>
-              <li><strong>Khách thuê:</strong> Vào thẳng <em>Hóa đơn</em> của riêng mình, chỉ còn 5 menu.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="shot-grid two-col">
-          <div class="shot-box">
-            <div class="shot-caption"><span>Màn hình Đăng nhập (FormLogin)</span><span class="zoom-hint">Chạm để phóng to</span></div>
-            <img src="./assets/screenshots/01-auth/01-login.png" alt="Đăng nhập" data-title="FormLogin - Đăng nhập 3 vai trò" loading="lazy" />
-          </div>
-          <div class="shot-box">
-            <div class="shot-caption"><span>Hộp thoại Đổi mật khẩu</span><span class="zoom-hint">Chạm để phóng to</span></div>
-            <img src="./assets/screenshots/01-auth/05-doimatkhau.png" alt="Đổi mật khẩu" data-title="FormChangePassword - Đổi mật khẩu" loading="lazy" />
-          </div>
-        </div>
       </article>
 
-      <!-- CASE 2 -->
-      <article id="case-2" class="card" data-roles="chunha,quanly">
+      <article class="card">
         <div class="flow-head">
           <div>
-            <span class="badge badge-quanly">Quản lý</span>
-            <span class="badge badge-chunha">Chủ nhà</span>
-            <h3>Tình huống 2: Thêm/Sửa Phòng, Đổi trạng thái &amp; Gán Thiết bị</h3>
+            <span class="badge badge-nam">Luồng dữ liệu 4 bước</span>
+            <h3>Cách phần của Nam lấy &amp; ghi Database (SQL Server → Form)</h3>
           </div>
-          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="c2" /> Đã nhớ</label>
-        </div>
-        <span class="src-path">Vị trí src: <code>AnCuManagement.GUI\Forms\FormPhong.cs</code> · <code>FormThietBiPhong.cs</code></span>
-
-        <div class="io-grid">
-          <div class="io-box do">
-            <h4>👤 Quản lý thao tác gì?</h4>
-            <ul>
-              <li>Ở <strong>Danh mục phòng</strong>: bấm <strong>+ Thêm mới</strong>, <strong>Cập nhật</strong>, <strong>Đổi trạng thái</strong>, <strong>Cập nhật giá</strong>, hoặc chuyển sang tab <strong>Sơ đồ thẻ trực quan</strong> bấm vào từng ô phòng.</li>
-              <li>Ở <strong>Thiết bị &amp; Tiện nghi</strong>: chọn phòng rồi thêm/sửa/xóa điều hòa, nóng lạnh, giường tủ...</li>
-            </ul>
-          </div>
-          <div class="io-box sys">
-            <h4>⚙️ Hệ thống xử lý gì?</h4>
-            <ul>
-              <li>Không cho tạo trùng số phòng; khi đổi trạng thái phòng sang <em>Trống / Sửa chữa</em>, dữ liệu lưu ngay vào bảng phòng để bên lập Hợp đồng &amp; Dashboard cập nhật theo.</li>
-              <li>Giá phòng cập nhật mới sẽ được dùng làm gợi ý khi lập hợp đồng mới.</li>
-            </ul>
-          </div>
-          <div class="io-box see">
-            <h4>👀 Bên Khách thuê thấy gì?</h4>
-            <ul>
-              <li><strong>Không thấy 2 màn hình này</strong> (vì menu <em>Quản lý phòng</em> bị ẩn đối với Khách thuê — khách không được tự sửa giá phòng hay danh sách phòng của tòa nhà).</li>
-            </ul>
-          </div>
+          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="n3" /> Đã nhớ</label>
         </div>
 
-        <div class="shot-grid two-col">
-          <div class="shot-box">
-            <div class="shot-caption"><span>Danh mục phòng (Bảng &amp; Nút thao tác)</span><span class="zoom-hint">Chạm để phóng to</span></div>
-            <img src="./assets/screenshots/02-phong-thietbi-khach/06-phong-bang.png" alt="Danh mục phòng" data-title="FormPhong - Quản lý phòng" loading="lazy" />
-          </div>
-          <div class="shot-box">
-            <div class="shot-caption"><span>Sơ đồ thẻ trực quan (Card Grid)</span><span class="zoom-hint">Chạm để phóng to</span></div>
-            <img src="./assets/screenshots/02-phong-thietbi-khach/07-phong-card.png" alt="Sơ đồ thẻ phòng" data-title="FormPhong - Sơ đồ thẻ" loading="lazy" />
-          </div>
-        </div>
-        <div class="shot-grid" style="margin-top:12px;">
-          <div class="shot-box">
-            <div class="shot-caption"><span>Quản lý Thiết bị &amp; Tiện nghi từng phòng</span><span class="zoom-hint">Chạm để phóng to</span></div>
-            <img src="./assets/screenshots/02-phong-thietbi-khach/08-thietbi.png" alt="Thiết bị phòng" data-title="FormThietBiPhong - Thiết bị bàn giao" loading="lazy" />
-          </div>
-        </div>
-      </article>
-
-      <!-- CASE 3 -->
-      <article id="case-3" class="card" data-roles="chunha,quanly">
-        <div class="flow-head">
-          <div>
-            <span class="badge badge-quanly">Quản lý</span>
-            <span class="badge badge-chunha">Chủ nhà</span>
-            <h3>Tình huống 3: Thêm Khách thuê → Tự động cấp tài khoản cho Khách</h3>
-          </div>
-          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="c3" /> Đã nhớ</label>
-        </div>
-        <span class="src-path">Vị trí src: <code>AnCuManagement.GUI\Forms\FormKhachThue.cs</code></span>
-
-        <div class="io-grid">
-          <div class="io-box do">
-            <h4>👤 Quản lý thao tác gì?</h4>
+        <div class="pipeline">
+          <div class="pipe-step">
+            <span class="pipe-num">Bước 1 · Mở kết nối SQL</span>
+            <h4><code>GUI\App.config</code> → <code>DAL\DbHelper.cs</code></h4>
             <ul>
-              <li>Nhập thông tin cư dân (bắt buộc đúng <strong>CCCD 12 số</strong>, SĐT 10 số), chọn phòng ở, tích <strong>Là Chủ hộ</strong>.</li>
-              <li>Giữ tích <strong>Tự động tạo tài khoản cư dân</strong> rồi bấm <strong>+ Thêm mới</strong>.</li>
+              <li><code>App.config</code> chứa chuỗi kết nối tới <code>.\MSSQLSERVER01</code>, database <code>QuanLyChungCuAnCu</code>.</li>
+              <li><code>DbHelper.cs</code> đọc chuỗi này trước; nếu mang sang máy thầy cô khác tên SQL Server, nó tự dò lần lượt <code>.\MSSQLSERVER01</code>, <code>localhost</code>, <code>.\SQLEXPRESS</code>, <code>(local)</code>, <code>.</code>.</li>
             </ul>
           </div>
-          <div class="io-box sys">
-            <h4>⚙️ Hệ thống xử lý gì?</h4>
-            <ul>
-              <li>Chặn trùng CCCD trên toàn hệ thống; đảm bảo <strong>mỗi phòng chỉ tối đa 1 Chủ hộ</strong>.</li>
-              <li>Tự tạo luôn 1 tài khoản đăng nhập cho khách với <strong>Tên đăng nhập = Số điện thoại</strong> (hoặc CCCD) và <strong>Mật khẩu mặc định = 6 số cuối CCCD</strong>.</li>
-            </ul>
-          </div>
-          <div class="io-box see">
-            <h4>👀 Bên Khách thuê thấy gì?</h4>
-            <ul>
-              <li>Khách dùng ngay tài khoản vừa được cấp đó để đăng nhập vào app và xem hóa đơn, hợp đồng, điện nước của phòng mình (không cần Quản lý tạo tay thêm bước tài khoản).</li>
-            </ul>
-          </div>
-        </div>
 
-        <div class="shot-grid">
-          <div class="shot-box">
-            <div class="shot-caption"><span>Hồ sơ cư dân &amp; Nút xác thực CCCD/SĐT</span><span class="zoom-hint">Chạm để phóng to</span></div>
-            <img src="./assets/screenshots/02-phong-thietbi-khach/09-khachthue.png" alt="Hồ sơ khách thuê" data-title="FormKhachThue - Hồ sơ cư dân" loading="lazy" />
-          </div>
-        </div>
-      </article>
-
-      <!-- CASE 4 -->
-      <article id="case-4" class="card" data-roles="chunha,quanly,khachthue">
-        <div class="flow-head">
-          <div>
-            <span class="badge badge-quanly">Quản lý</span>
-            <span class="badge badge-khach">Khách thuê</span>
-            <h3>Tình huống 4: Lập / Gia hạn / Thanh lý Hợp đồng ↔ Khách gửi yêu cầu</h3>
-          </div>
-          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="c4" /> Đã nhớ</label>
-        </div>
-        <span class="src-path">Vị trí src: <code>AnCuManagement.GUI\Forms\FormHopDong.cs</code></span>
-
-        <div class="io-grid">
-          <div class="io-box do">
-            <h4>👤 Quản lý thao tác gì?</h4>
+          <div class="pipe-step">
+            <span class="pipe-num">Bước 2 · Gọi Stored Procedure (ADO.NET)</span>
+            <h4><code>DAL\TaiKhoanDAL.cs</code> → Bảng <code>TaiKhoan</code></h4>
             <ul>
-              <li>Chọn phòng + khách thuê rồi bấm <strong>+ Lập hợp đồng mới</strong> (chỉ lập được cho phòng đang <em>Trống</em> hoặc <em>Đặt cọc</em>).</li>
-              <li>Có thể bấm <strong>Gia hạn HĐ</strong> (chọn ngày mới sau ngày cũ), <strong>In hợp đồng (PDF)</strong> hoặc <strong>Thanh lý hợp đồng</strong> khi khách trả phòng.</li>
+              <li>Dùng <code>SqlConnection</code>, <code>SqlCommand</code> (<code>StoredProcedure</code>) và <code>SqlDataAdapter</code> đổ ra <code>DataTable</code>:</li>
+              <li><code>sp_DangNhap</code>: tìm theo Tên đăng nhập hoặc SĐT, lấy <em>HoTen, QuyenHan, MatKhauHash, SaltHash, IsActive, SoLanDangNhapSai, MaKhachThue</em>.</li>
+              <li><code>sp_TangSoLanDangNhapSai</code> (đến lần 5 tự đặt <code>IsActive = 0</code>), <code>sp_ResetSoLanDangNhapSai</code>, <code>sp_DoiMatKhau</code>.</li>
             </ul>
           </div>
-          <div class="io-box sys">
-            <h4>⚙️ Hệ thống tự động làm gì?</h4>
-            <ul>
-              <li><strong>Khi lập HĐ mới:</strong> Tự đổi trạng thái phòng thành <strong>Đang thuê</strong> (tránh cho thuê trùng) và tự gắn phòng + quyền Chủ hộ cho khách đó.</li>
-              <li><strong>Khi thanh lý HĐ:</strong> Kiểm tra nếu phòng còn hóa đơn chưa trả thì chặn; nếu sạch nợ thì đổi HĐ thành <em>Đã thanh lý</em>, trả phòng về <strong>Trống</strong> và gỡ phòng khỏi hồ sơ khách.</li>
-            </ul>
-          </div>
-          <div class="io-box see">
-            <h4>👀 Bên Khách thuê thấy &amp; làm được gì?</h4>
-            <ul>
-              <li>Chỉ thấy <strong>hợp đồng của chính mình</strong>; các nút <em>Thêm / Gia hạn / Thanh lý</em> bị ẩn.</li>
-              <li>Xuất hiện nút <strong>Yêu cầu gia hạn / chấm dứt HĐ</strong>: khách bấm vào chọn <em>Yes (Gia hạn)</em> hoặc <em>No (Trả phòng)</em> → tự tạo phiếu yêu cầu gửi sang màn hình <em>Yêu cầu &amp; Thông báo</em> của Quản lý. Cũng in được PDF hợp đồng.</li>
-            </ul>
-          </div>
-        </div>
 
-        <div class="shot-grid two-col">
-          <div class="shot-box">
-            <div class="shot-caption"><span>Góc nhìn Quản lý: Lập, Gia hạn, Thanh lý</span><span class="zoom-hint">Chạm để phóng to</span></div>
-            <img src="./assets/screenshots/03-hopdong-diennuoc/10-hopdong-quanly.png" alt="Hợp đồng Quản lý" data-title="FormHopDong - Quản lý" loading="lazy" />
-          </div>
-          <div class="shot-box">
-            <div class="shot-caption"><span>Góc nhìn Khách thuê: Chỉ xem &amp; Gửi yêu cầu HĐ</span><span class="zoom-hint">Chạm để phóng to</span></div>
-            <img src="./assets/screenshots/03-hopdong-diennuoc/11-hopdong-khachthue.png" alt="Hợp đồng Khách thuê" data-title="FormHopDong - Khách thuê" loading="lazy" />
-          </div>
-        </div>
-      </article>
-
-      <!-- CASE 5 -->
-      <article id="case-5" class="card" data-roles="chunha,quanly,khachthue">
-        <div class="flow-head">
-          <div>
-            <span class="badge badge-quanly">Quản lý</span>
-            <span class="badge badge-khach">Khách thuê</span>
-            <h3>Tình huống 5: Chốt Chỉ số Điện Nước &amp; Xem Bảng giá Dịch vụ</h3>
-          </div>
-          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="c5" /> Đã nhớ</label>
-        </div>
-        <span class="src-path">Vị trí src: <code>AnCuManagement.GUI\Forms\FormChiSoDienNuoc.cs</code> · <code>FormDichVu.cs</code></span>
-
-        <div class="io-grid">
-          <div class="io-box do">
-            <h4>👤 Quản lý thao tác gì?</h4>
+          <div class="pipe-step">
+            <span class="pipe-num">Bước 3 · Kiểm tra &amp; Đóng gói DTO</h4>
+            <h4><code>BLL\TaiKhoanBLL.cs</code> + <code>Common\PasswordHasher.cs</code></h4>
             <ul>
-              <li>Vào <strong>Chỉ số điện nước</strong>: chọn Phòng, Tháng, Năm → nhập <strong>Điện mới</strong> &amp; <strong>Nước mới</strong> rồi bấm <strong>Lưu chốt chỉ số</strong>.</li>
-              <li>Vào <strong>Bảng giá dịch vụ</strong>: xem hoặc thêm/sửa giá dịch vụ (vệ sinh, thang máy, internet, gửi xe).</li>
+              <li>Kiểm tra rỗng, kiểm tra tài khoản có đang bị khóa (<code>!IsActive</code> hoặc <code>SoLanDangNhapSai &gt;= 5</code>).</li>
+              <li>Lấy <code>SaltHash</code> từ CSDL + mật khẩu người dùng gõ → băm <code>SHA-256</code> rồi so khớp với <code>MatKhauHash</code>.</li>
+              <li>Đúng thì đóng gói thành đối tượng <code>TaiKhoanDTO</code> gửi lên giao diện.</li>
             </ul>
           </div>
-          <div class="io-box sys">
-            <h4>⚙️ Hệ thống tự động làm gì?</h4>
-            <ul>
-              <li>Tự lấy số mới của tháng trước điền sẵn vào ô <em>Điện cũ / Nước cũ</em>.</li>
-              <li>Tự tính nhẩm tiền điện theo <strong>6 bậc thang EVN</strong> và tiền nước <strong>15.000 đ/m³</strong>; chặn nhập số mới nhỏ hơn số cũ hoặc chốt trùng 2 lần trong cùng tháng.</li>
-            </ul>
-          </div>
-          <div class="io-box see">
-            <h4>👀 Bên Khách thuê thấy gì?</h4>
-            <ul>
-              <li>Khách mở 2 màn hình này chỉ ở chế độ <strong>Chỉ xem (không bấm lưu/sửa được)</strong>: tự lọc đúng lịch sử điện nước phòng mình qua các tháng và xem công khai bảng giá 6 bậc EVN + phí dịch vụ để kiểm tra tính minh bạch.</li>
-            </ul>
-          </div>
-        </div>
 
-        <div class="shot-grid two-col">
-          <div class="shot-box">
-            <div class="shot-caption"><span>Chốt chỉ số điện nước hàng tháng</span><span class="zoom-hint">Chạm để phóng to</span></div>
-            <img src="./assets/screenshots/03-hopdong-diennuoc/12-chiso-diennuoc.png" alt="Chỉ số điện nước" data-title="FormChiSoDienNuoc - Chốt số" loading="lazy" />
-          </div>
-          <div class="shot-box">
-            <div class="shot-caption"><span>Bảng giá dịch vụ &amp; 6 bậc EVN</span><span class="zoom-hint">Chạm để phóng to</span></div>
-            <img src="./assets/screenshots/03-hopdong-diennuoc/13-dichvu-evn.png" alt="Bảng giá dịch vụ" data-title="FormDichVu - Biểu giá" loading="lazy" />
-          </div>
-        </div>
-      </article>
-
-      <!-- CASE 6 -->
-      <article id="case-6" class="card" data-roles="chunha,quanly,khachthue">
-        <div class="flow-head">
-          <div>
-            <span class="badge badge-quanly">Quản lý</span>
-            <span class="badge badge-khach">Khách thuê</span>
-            <h3>Tình huống 6: Tự động lập Hóa đơn → Thu tiền → Khách xem &amp; In biên nhận</h3>
-          </div>
-          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="c6" /> Đã nhớ</label>
-        </div>
-        <span class="src-path">Vị trí src: <code>AnCuManagement.GUI\Forms\FormHoaDonThanhToan.cs</code></span>
-
-        <div class="io-grid">
-          <div class="io-box do">
-            <h4>👤 Quản lý thao tác gì?</h4>
+          <div class="pipe-step">
+            <span class="pipe-num">Bước 4 · Hiển thị lên 3 Form của Nam</h4>
+            <h4><code>FormLogin</code> → <code>FormMain</code> → <code>FormChangePassword</code></h4>
             <ul>
-              <li><strong>Tab 1:</strong> Chọn Phòng, Tháng, Năm → bấm <strong>Tự động lập hóa đơn</strong>.</li>
-              <li><strong>Tab 2:</strong> Chọn hóa đơn vừa lập, nhập số tiền khách đóng (có thể thu từng phần hoặc đóng hết) → bấm <strong>XÁC NHẬN THU TIỀN</strong> → bấm <strong>In phiếu thu</strong>.</li>
+              <li><code>FormLogin</code> truyền <code>TaiKhoanDTO</code> sang <code>FormMain</code>.</li>
+              <li><code>FormMain</code> hiện Họ tên &amp; Vai trò dưới đáy, ẩn/hiện menu theo <code>QuyenHan</code>, và truyền tiếp <code>TaiKhoanDTO</code> sang các Form con hoặc <code>FormChangePassword</code>.</li>
             </ul>
-          </div>
-          <div class="io-box sys">
-            <h4>⚙️ Hệ thống tự động làm gì?</h4>
-            <ul>
-              <li>Gom toàn bộ: <strong>Tiền phòng (lấy theo hợp đồng đang hiệu lực) + Tiền điện EVN + Tiền nước + Phí dịch vụ</strong> thành 1 hóa đơn kèm bảng kê chi tiết.</li>
-              <li>Khi tổng tiền khách đã đóng <code>&gt;=</code> Tổng tiền hóa đơn, hệ thống tự chuyển trạng thái sang <strong>Đã thanh toán</strong> và đưa <em>Còn nợ</em> về <code>0 đ</code>.</li>
-            </ul>
-          </div>
-          <div class="io-box see">
-            <h4>👀 Bên Khách thuê thấy gì?</h4>
-            <ul>
-              <li>Khách vừa đăng nhập là thấy ngay màn hình này đầu tiên, chỉ hiện hóa đơn phòng mình; khung <em>Lập hóa đơn</em> &amp; <em>Thu tiền</em> bị ẩn.</li>
-              <li>Khi Quản lý lập hóa đơn xong → khách thấy hóa đơn <em>Chưa thanh toán</em> hiện lên; khi Quản lý thu tiền xong → bên khách đổi sang <em>Đã thanh toán</em>, khách bấm qua Tab 2 xem chi tiết từng khoản và in biên nhận PDF.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="shot-grid two-col">
-          <div class="shot-box">
-            <div class="shot-caption"><span>Tab 1: Lập hóa đơn &amp; Lọc công nợ</span><span class="zoom-hint">Chạm để phóng to</span></div>
-            <img src="./assets/screenshots/04-hoadon-thanhtoan/14-hoadon-lap.png" alt="Lập hóa đơn" data-title="FormHoaDonThanhToan - Tab 1" loading="lazy" />
-          </div>
-          <div class="shot-box">
-            <div class="shot-caption"><span>Tab 2: Bảng kê chi tiết &amp; Thu tiền</span><span class="zoom-hint">Chạm để phóng to</span></div>
-            <img src="./assets/screenshots/04-hoadon-thanhtoan/15-hoadon-thutien.png" alt="Thu tiền hóa đơn" data-title="FormHoaDonThanhToan - Tab 2" loading="lazy" />
-          </div>
-        </div>
-      </article>
-
-      <!-- CASE 7 -->
-      <article id="case-7" class="card" data-roles="chunha,quanly,khachthue">
-        <div class="flow-head">
-          <div>
-            <span class="badge badge-khach">Khách thuê</span>
-            <span class="badge badge-quanly">Quản lý</span>
-            <h3>Tình huống 7: Khách báo hỏng ↔ Quản lý sửa ↔ Khách đánh giá sao + Thông báo</h3>
-          </div>
-          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="c7" /> Đã nhớ</label>
-        </div>
-        <span class="src-path">Vị trí src: <code>AnCuManagement.GUI\Forms\FormYeuCauThongBao.cs</code></span>
-
-        <div class="io-grid">
-          <div class="io-box do">
-            <h4>👤 2 bên thao tác qua lại thế nào?</h4>
-            <ul>
-              <li><strong>Khách thuê (Tab 1):</strong> Chọn loại sự cố, gõ tiêu đề &amp; mô tả → bấm <strong>Gửi yêu cầu</strong>.</li>
-              <li><strong>Quản lý (Tab 1):</strong> Bấm vào dòng yêu cầu của khách, đổi trạng thái sang <em>Đang xử lý / Hoàn thành</em>, gõ kết quả sửa chữa → bấm <strong>Cập nhật tiến độ</strong>.</li>
-              <li><strong>Quản lý (Tab 2):</strong> Chọn phạm vi <em>Toàn tòa nhà</em> hoặc <em>Theo phòng</em> → bấm <strong>Đăng thông báo</strong>.</li>
-            </ul>
-          </div>
-          <div class="io-box sys">
-            <h4>⚙️ Quy tắc phân tách 2 bên</h4>
-            <ul>
-              <li>Bên <strong>Khách thuê</strong> thấy khung <em>Gửi yêu cầu</em> và <em>Đánh giá sao</em> (khung xử lý của Quản lý bị ẩn).</li>
-              <li>Bên <strong>Quản lý / Chủ nhà</strong> chỉ thấy khung <em>Tiếp nhận xử lý</em> và <em>Đăng thông báo</em> (không được gửi báo hỏng hay tự chấm sao thay khách).</li>
-            </ul>
-          </div>
-          <div class="io-box see">
-            <h4>👀 Kết quả mỗi bên nhìn thấy</h4>
-            <ul>
-              <li>Quản lý sửa xong và đổi sang <strong>Hoàn thành</strong> → bên Khách thuê thấy kết quả xử lý và nút <strong>Gửi đánh giá (1–5 sao)</strong> mới sáng lên cho khách chấm điểm.</li>
-              <li>Ở Tab 2 (Bảng tin), Khách thuê thấy thông báo chung toàn tòa nhà cộng thêm thông báo gửi riêng cho phòng mình.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="shot-grid two-col">
-          <div class="shot-box">
-            <div class="shot-caption"><span>Khách thuê: Gửi báo hỏng &amp; Đánh giá</span><span class="zoom-hint">Chạm để phóng to</span></div>
-            <img src="./assets/screenshots/05-yeucau-thongbao/17-yeucau-khachthue.png" alt="Yêu cầu góc nhìn Khách thuê" data-title="FormYeuCauThongBao - Khách thuê" loading="lazy" />
-          </div>
-          <div class="shot-box">
-            <div class="shot-caption"><span>Quản lý: Tiếp nhận &amp; Cập nhật tiến độ</span><span class="zoom-hint">Chạm để phóng to</span></div>
-            <img src="./assets/screenshots/05-yeucau-thongbao/18-yeucau-quanly.png" alt="Yêu cầu góc nhìn Quản lý" data-title="FormYeuCauThongBao - Quản lý" loading="lazy" />
-          </div>
-        </div>
-        <div class="shot-grid" style="margin-top:12px;">
-          <div class="shot-box">
-            <div class="shot-caption"><span>Tab 2: Quản lý đăng thông báo toàn tòa nhà / theo phòng</span><span class="zoom-hint">Chạm để phóng to</span></div>
-            <img src="./assets/screenshots/05-yeucau-thongbao/19-thongbao-quanly.png" alt="Đăng thông báo" data-title="FormYeuCauThongBao - Đăng thông báo" loading="lazy" />
-          </div>
-        </div>
-      </article>
-
-      <!-- CASE 8 -->
-      <article id="case-8" class="card" data-roles="chunha,quanly">
-        <div class="flow-head">
-          <div>
-            <span class="badge badge-chunha">Chủ nhà</span>
-            <span class="badge badge-quanly">Quản lý</span>
-            <h3>Tình huống 8: Dashboard Tổng quan &amp; Xuất Báo cáo Excel</h3>
-          </div>
-          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="c8" /> Đã nhớ</label>
-        </div>
-        <span class="src-path">Vị trí src: <code>AnCuManagement.GUI\Forms\FormBaoCaoThongKe.cs</code></span>
-
-        <div class="io-grid">
-          <div class="io-box do">
-            <h4>👤 Chủ nhà / Quản lý thao tác gì?</h4>
-            <ul>
-              <li>Xem ngay 4 thẻ tổng hợp (Tỷ lệ lấp đầy, Doanh thu, Công nợ, Số cư dân) và biểu đồ cột 12 tháng.</li>
-              <li>Chuyển tab <em>Báo cáo Doanh thu</em> / <em>Công nợ</em> / <em>Phòng &amp; Khách</em> → chọn tháng năm → bấm <strong>Xem báo cáo</strong> hoặc <strong>Xuất Excel</strong>.</li>
-            </ul>
-          </div>
-          <div class="io-box sys">
-            <h4>⚙️ Hệ thống xử lý gì?</h4>
-            <ul>
-              <li>Tự cộng số liệu mới nhất từ các bảng Phòng, Hóa đơn, Thanh toán, Khách thuê mỗi khi bấm <strong>Làm mới số liệu</strong>.</li>
-              <li>Xuất bảng đang hiển thị ra file <code>.xlsx</code> để lưu trữ hoặc gửi cho Chủ đầu tư.</li>
-            </ul>
-          </div>
-          <div class="io-box see">
-            <h4>👀 Bên Khách thuê thấy gì?</h4>
-            <ul>
-              <li><strong>Không thấy màn hình này</strong> (menu <em>Báo cáo thống kê</em> bị ẩn hoàn toàn để bảo mật doanh thu và công nợ các phòng khác).</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="shot-grid">
-          <div class="shot-box">
-            <div class="shot-caption"><span>Báo cáo Doanh thu tháng 11/2026 &amp; Nút Xuất Excel</span><span class="zoom-hint">Chạm để phóng to</span></div>
-            <img src="./assets/screenshots/06-baocao-dashboard/19-baocao-doanhthu.png" alt="Báo cáo doanh thu" data-title="FormBaoCaoThongKe - Doanh thu & Excel" loading="lazy" />
           </div>
         </div>
       </article>
     </section>
 
-    <!-- NHUNG TINH HUONG THAY CO HAY BAM THU -->
-    <section id="tinh-huong-bay" class="section">
+    <!-- 3. VAN DAP HARDCORE PHAN CUA NAM -->
+    <section id="van-dap-nam" class="section">
       <div class="section-header">
-        <h2 class="section-title">4. Thầy cô bấm thử "bẫy" trên giao diện → App làm gì?</h2>
+        <h2 class="section-title">3. Bộ câu hỏi Vấn đáp dành riêng cho Nam</h2>
       </div>
-      <p class="section-desc">
-        Giảng viên rất hay cố tình làm sai trình tự để xem phần mềm có kiểm tra logic thực tế không. Bạn nhớ 6 tình huống sau là trả lời trôi chảy:
-      </p>
 
-      <div class="grid-2">
-        <div class="trap-card">
-          <h4>1. Chưa chốt chỉ số điện nước mà bấm "Tự động lập hóa đơn"</h4>
-          <p>→ Hệ thống <strong>chặn lại và thông báo yêu cầu phải chốt chỉ số điện nước kỳ đó trước</strong>, vì thiếu số điện nước thì không thể cộng đủ tiền hóa đơn.</p>
+      <article class="card">
+        <div class="flow-head">
+          <div>
+            <h3>Chạm từng câu để xem đáp án chuẩn</h3>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="n4" /> Đã nhớ</label>
         </div>
-        <div class="trap-card">
-          <h4>2. Phòng vẫn còn hóa đơn chưa trả mà bấm "Thanh lý hợp đồng"</h4>
-          <p>→ Hệ thống <strong>không cho thanh lý và cảnh báo phòng còn công nợ</strong>. Phải thu đủ tiền hóa đơn của phòng đó trước rồi mới được trả phòng.</p>
-        </div>
-        <div class="trap-card">
-          <h4>3. Phòng đang "Đang thuê" hoặc "Sửa chữa" mà lập thêm hợp đồng mới</h4>
-          <p>→ Hệ thống <strong>từ chối</strong>, chỉ cho lập hợp đồng với phòng đang ở trạng thái <strong>Trống</strong> hoặc <strong>Đặt cọc</strong>.</p>
-        </div>
-        <div class="trap-card">
-          <h4>4. Yêu cầu báo hỏng chưa "Hoàn thành" mà khách bấm "Gửi đánh giá"</h4>
-          <p>→ Nút <strong>Gửi đánh giá bị làm mờ (khóa)</strong>. Chỉ khi Quản lý xử lý xong và đổi sang trạng thái <strong>Hoàn thành</strong> thì khách mới chấm sao được.</p>
-        </div>
-        <div class="trap-card">
-          <h4>5. Nhập CCCD sai / trùng, hoặc số điện mới &lt; số cũ, hoặc trả quá tiền nợ</h4>
-          <p>→ Phần mềm <strong>hiện cảnh báo chặn lưu</strong> ngay (CCCD phải đủ 12 số không trùng, SĐT đủ 10 số, chỉ số mới &gt;= chỉ số cũ, tiền thu &lt;= Còn nợ).</p>
-        </div>
-        <div class="trap-card">
-          <h4>6. Nhập sai mật khẩu 5 lần liên tiếp lúc đăng nhập</h4>
-          <p>→ Hệ thống đếm số lần sai; đến lần thứ 5 <strong>tự động khóa tài khoản</strong>, hiện thông báo liên hệ Quản trị viên để tránh dò mật khẩu.</p>
+
+        <details class="qa" open>
+          <summary>1. Phần của em dùng công nghệ gì để lấy dữ liệu từ SQL Server ra? (ADO.NET hay Entity Framework?)</summary>
+          <div class="qa-body">
+            Nhóm em dùng <strong>ADO.NET thuần</strong> trong file <code>AnCuManagement.DAL\DbHelper.cs</code> (gồm <code>SqlConnection</code>, <code>SqlCommand</code> loại <code>StoredProcedure</code>, <code>SqlParameter</code> và <code>SqlDataAdapter</code> trả về <code>DataTable</code>), sau đó tầng BLL chuyển sang <code>TaiKhoanDTO</code> để đẩy lên Form.
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>2. Tại sao phải dùng Stored Procedure + SqlParameter thay vì viết câu SELECT cộng chuỗi trong C#?</summary>
+          <div class="qa-body">
+            Để chống hoàn toàn lỗi bảo mật <strong>SQL Injection</strong>, tách phần xử lý dữ liệu về SQL Server, và dễ kiểm soát giao dịch (Transaction) khi cập nhật nhiều bảng cùng lúc.
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>3. Mật khẩu trong bảng TaiKhoan lưu kiểu gì? Có đọc ngược lại được không?</summary>
+          <div class="qa-body">
+            Không đọc ngược lại được ạ. Trong <code>AnCuManagement.Common\PasswordHasher.cs</code>, mỗi tài khoản có một chuỗi muối ngẫu nhiên 16 byte (<code>SaltHash</code>), mật khẩu được băm 1 chiều <code>SHA256(salt + password)</code> rồi mới lưu vào <code>MatKhauHash</code>. Khi đổi mật khẩu cũng sinh Salt mới.
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>4. Nhập sai mật khẩu quá 5 lần thì xử lý ở tầng nào, lưu vào đâu?</summary>
+          <div class="qa-body">
+            <code>TaiKhoanBLL.cs</code> kiểm tra số lần sai; mỗi lần nhập sai sẽ gọi <code>sp_TangSoLanDangNhapSai</code> cộng thêm 1 vào cột <code>SoLanDangNhapSai</code> trong bảng <code>TaiKhoan</code>. Đủ 5 lần thì Stored Procedure tự đặt <code>IsActive = 0</code> để khóa tài khoản. Đăng nhập đúng thì gọi <code>sp_ResetSoLanDangNhapSai</code> đưa về 0.
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>5. FormMain phân quyền 3 vai trò và mở các Form con bằng cách nào?</summary>
+          <div class="qa-body">
+            <code>FormMain.cs</code> nhận đối tượng <code>TaiKhoanDTO</code> từ <code>FormLogin</code>: kiểm tra <code>QuyenHan</code> để ẩn 3 menu (Quản lý phòng, Khách thuê, Báo cáo) nếu là <code>KhachThue</code>, mở sẵn màn hình mặc định theo vai trò, và khi bấm menu thì đóng Form con cũ rồi nhúng Form mới gọn vào vùng giữa (<code>pnlContent</code>).
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>6. Sang máy thầy cô khác tên SQL Server Instance thì app có tự chạy được không?</summary>
+          <div class="qa-body">
+            Dạ được ạ. Trong <code>DbHelper.cs</code> có danh sách tự dò tuần tự qua 5 tên máy chủ phổ biến (<code>.\MSSQLSERVER01</code>, <code>localhost</code>, <code>.\SQLEXPRESS</code>, <code>(local)</code>, <code>.</code>) — gặp instance nào có database <code>QuanLyChungCuAnCu</code> là tự kết nối.
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- 4. TRA NHANH VI TRI 12 FORM -->
+    <section id="vi-tri-12-form" class="section">
+      <div class="section-header">
+        <h2 class="section-title">4. Tra nhanh vị trí 12 Form trong Source Code</h2>
+      </div>
+      <div class="card">
+        <input class="search-input" id="mapSearch" type="search" placeholder="Gõ tên màn hình (VD: login, phòng, hợp đồng, hóa đơn...)" />
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Màn hình / Menu</th>
+                <th>File trong <code>AnCuManagement.GUI\Forms\</code></th>
+                <th>Phụ trách</th>
+              </tr>
+            </thead>
+            <tbody id="formMapBody">
+              <tr><td><strong>Đăng nhập</strong></td><td><code>FormLogin.cs</code></td><td><span class="badge badge-nam">Nguyễn Thành Nam</span></td></tr>
+              <tr><td><strong>Khung chính (Menu &amp; Trạng thái)</strong></td><td><code>FormMain.cs</code></td><td><span class="badge badge-nam">Nguyễn Thành Nam</span></td></tr>
+              <tr><td>Hệ thống → <strong>Đổi mật khẩu</strong></td><td><code>FormChangePassword.cs</code></td><td><span class="badge badge-nam">Nguyễn Thành Nam</span></td></tr>
+              <tr><td>Quản lý phòng → <strong>Danh mục phòng</strong></td><td><code>FormPhong.cs</code></td><td>Thành Đạt</td></tr>
+              <tr><td>Quản lý phòng → <strong>Thiết bị &amp; Tiện nghi</strong></td><td><code>FormThietBiPhong.cs</code></td><td>Thành Đạt</td></tr>
+              <tr><td>Quản lý khách thuê → <strong>Hồ sơ cư dân</strong></td><td><code>FormKhachThue.cs</code></td><td>Thành Đạt</td></tr>
+              <tr><td>Hợp đồng → <strong>Hợp đồng thuê nhà</strong></td><td><code>FormHopDong.cs</code></td><td>Ngọc Quyền</td></tr>
+              <tr><td>Điện nước &amp; Dịch vụ → <strong>Chỉ số điện nước</strong></td><td><code>FormChiSoDienNuoc.cs</code></td><td>Ngọc Quyền</td></tr>
+              <tr><td>Điện nước &amp; Dịch vụ → <strong>Bảng giá dịch vụ</strong></td><td><code>FormDichVu.cs</code></td><td>Ngọc Quyền</td></tr>
+              <tr><td>Hóa đơn &amp; Thanh toán → <strong>Hóa đơn &amp; Thu tiền</strong></td><td><code>FormHoaDonThanhToan.cs</code></td><td>Văn Tiến</td></tr>
+              <tr><td>Yêu cầu &amp; Thông báo → <strong>Báo hỏng &amp; Thông báo</strong></td><td><code>FormYeuCauThongBao.cs</code></td><td>Văn Tiến</td></tr>
+              <tr><td>Báo cáo thống kê → <strong>Dashboard &amp; Báo cáo</strong></td><td><code>FormBaoCaoThongKe.cs</code></td><td>Văn Tiến</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    Ôn thi Lập trình .NET — An Cư Management (Nhóm 2 - D19CNPM3)
+    Ôn thi Lập trình .NET — Nguyễn Thành Nam (24810310230) · Nhóm 2 D19CNPM3
   </footer>
 
   <!-- Lightbox Modal -->
