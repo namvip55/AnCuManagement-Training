@@ -149,36 +149,87 @@
         <div class="flow-head">
           <div>
             <span class="badge badge-nam">00_TaoMoi_ToanBo_CSDL.sql</span>
-            <h3>Tổng quan phần SQL Server Nam thiết kế cho cả nhóm</h3>
+            <h3>Tổng quan SQL Server Nam thiết kế: 13 Bảng · 3 Triggers · 35 Stored Procedures</h3>
           </div>
           <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="n2" /> Đã nhớ</label>
         </div>
         <p>
-          File <code>00_TaoMoi_ToanBo_CSDL.sql</code> tạo toàn bộ CSDL <code>QuanLyChungCuAnCu</code> gồm <strong>13 bảng</strong>, <strong>3 Triggers</strong> và <strong>35 Stored Procedures</strong>:
+          File <code>00_TaoMoi_ToanBo_CSDL.sql</code> khởi tạo toàn bộ CSDL <code>QuanLyChungCuAnCu</code>. Khi thầy cô hỏi về SQL, bạn chia theo <strong>3 phần rõ ràng</strong> sau:
         </p>
+
+        <h4>A. 13 Bảng &amp; Quan hệ Khóa ngoại (PK / FK)</h4>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Thành phần SQL</th>
-                <th>Số lượng &amp; Vai trò chính</th>
+                <th>Nhóm bảng</th>
+                <th>Tên bảng</th>
+                <th>Liên kết (FK) &amp; Dữ liệu chính</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>13 Bảng dữ liệu</strong></td>
-                <td><code>TaiKhoan</code> (đăng nhập &amp; phân quyền), <code>ToaNha</code>, <code>Phong</code>, <code>ThietBiPhong</code>, <code>KhachThue</code>, <code>HopDong</code>, <code>DichVu</code>, <code>ChiSoDienNuoc</code>, <code>HoaDon</code>, <code>ChiTietHoaDon</code>, <code>ThanhToan</code>, <code>YeuCau</code>, <code>ThongBao</code>.</td>
+                <td><strong>1. Bảo mật (Phần của Nam)</strong></td>
+                <td><code>TaiKhoan</code></td>
+                <td>Chứa <code>TenDangNhap</code>, <code>MatKhauHash</code>, <code>SaltHash</code>, <code>QuyenHan</code> (<code>ChuNha/QuanLy/KhachThue</code>), <code>SoLanDangNhapSai</code>, <code>IsActive</code>, và <code>MaKhachThue</code> (FK → <code>KhachThue</code> để biết khách thuê nào đang đăng nhập).</td>
               </tr>
               <tr>
-                <td><strong>3 Triggers</strong></td>
-                <td>Tự động cập nhật trạng thái phòng khi thêm/thanh lý hợp đồng và tự tính tổng tiền hóa đơn khi có chi tiết hóa đơn.</td>
+                <td><strong>2. Tòa nhà &amp; Phòng</strong></td>
+                <td><code>ToaNha</code>, <code>Phong</code>, <code>ThietBiPhong</code></td>
+                <td><code>Phong</code> gắn với <code>ToaNha</code> (<code>MaToaNha</code>); <code>ThietBiPhong</code> gắn với <code>Phong</code> (<code>MaPhong</code>).</td>
               </tr>
               <tr>
-                <td><strong>35 Stored Procedures</strong></td>
-                <td>Toàn bộ thao tác thêm/sửa/xóa/tìm kiếm/báo cáo của 12 Form đều gọi qua Stored Procedure (không viết câu SQL nối chuỗi trên C#).</td>
+                <td><strong>3. Cư dân &amp; Hợp đồng</strong></td>
+                <td><code>KhachThue</code>, <code>HopDong</code></td>
+                <td><code>KhachThue</code> có <code>CCCD</code> (duy nhất 12 số), <code>LaChuHo</code>, <code>MaPhong</code> (FK). <code>HopDong</code> nối <code>Phong</code> (<code>MaPhong</code>) với <code>KhachThue</code> (<code>MaKhachThue</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>4. Điện nước, Hóa đơn &amp; Hỗ trợ</strong></td>
+                <td><code>DichVu</code>, <code>ChiSoDienNuoc</code>, <code>HoaDon</code>, <code>ChiTietHoaDon</code>, <code>ThanhToan</code>, <code>YeuCau</code>, <code>ThongBao</code></td>
+                <td><code>ChiSoDienNuoc</code> &amp; <code>HoaDon</code> gắn <code>MaPhong</code>. <code>ChiTietHoaDon</code> &amp; <code>ThanhToan</code> gắn <code>MaHoaDon</code>. <code>YeuCau</code> gắn <code>MaPhong</code> + <code>MaKhachThue</code>. <code>ThongBao</code> có thể gắn <code>MaPhong</code> (riêng) hoặc <code>NULL</code> (toàn tòa nhà).</td>
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <h4>B. 3 Triggers &amp; Giao dịch (Transaction) tự động đồng bộ</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tên Trigger / Stored Procedure Transaction</th>
+                <th>Tự động làm gì trong SQL Server?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>trg_CapNhatTrangThaiPhong_SauThemHopDong</code> &amp; <code>sp_ThemHopDong</code></td>
+                <td>Khi thêm Hợp đồng mới: tự động cập nhật <code>Phong.TrangThai = 'DangThue'</code> và gắn <code>KhachThue.MaPhong</code>, <code>LaChuHo = 1</code> trong cùng 1 Transaction.</td>
+              </tr>
+              <tr>
+                <td><code>trg_CapNhatTrangThaiPhong_SauChamDutHopDong</code> &amp; <code>sp_ChamDutHopDong</code></td>
+                <td>Khi thanh lý Hợp đồng: đổi <code>HopDong.TrangThai = 'DaThanhLy'</code>, trả <code>Phong.TrangThai = 'Trong'</code>, và xóa liên kết phòng của cư dân trong phòng đó.</td>
+              </tr>
+              <tr>
+                <td><code>trg_TinhTongTienHoaDon</code> &amp; <code>sp_ThemThanhToan</code></td>
+                <td>Tự tính <code>TongTien</code> hóa đơn từ <code>ChiTietHoaDon</code>; khi thu tiền trong <code>sp_ThemThanhToan</code>, nếu tổng trả <code>&gt;= TongTien</code> thì tự đổi <code>HoaDon.TrangThai = 'DaThanhToan'</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>C. 35 Stored Procedures (Gọi qua ADO.NET <code>DbHelper.cs</code>)</h4>
+        <p>
+          Trong <code>DbHelper.cs</code>, Nam viết 3 hàm dùng chung cho cả nhóm: <code>ExecuteQuery</code> (lấy bảng <code>DataTable</code>), <code>ExecuteNonQuery</code> (thêm/sửa/xóa), và <code>ExecuteScalar</code> (lấy ID vừa tạo). Toàn bộ đều dùng <code>CommandType.StoredProcedure</code> + <code>SqlParameter</code>:
+        </p>
+        <div class="callout nam">
+          <strong>6 Stored Procedures của bảng <code>TaiKhoan</code> (Nam dùng trực tiếp):</strong><br />
+          • <code>sp_DangNhap</code> — Tìm theo <code>TenDangNhap</code> hoặc <code>SoDienThoai</code>, trả về thông tin user + Hash + Salt.<br />
+          • <code>sp_TangSoLanDangNhapSai</code> — Cộng 1 lần sai; đủ 5 lần tự gán <code>IsActive = 0</code> (khóa).<br />
+          • <code>sp_ResetSoLanDangNhapSai</code> — Đưa <code>SoLanDangNhapSai = 0</code> khi đăng nhập đúng.<br />
+          • <code>sp_DoiMatKhau</code> — Lưu <code>MatKhauHashMoi</code> + <code>SaltHashMoi</code>.<br />
+          • <code>sp_GetAllTaiKhoan</code> &amp; <code>sp_ThemTaiKhoan</code> — Lấy danh sách / tạo tài khoản mới.<br />
+          <em>(29 Stored Procedures còn lại phục vụ Phòng, Thiết bị, Khách thuê, Hợp đồng, Dịch vụ, Điện nước, Hóa đơn/Thanh toán, Yêu cầu/Thông báo và Báo cáo.)</em>
         </div>
       </article>
 
