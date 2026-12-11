@@ -14,7 +14,7 @@
           <h1 class="brand-title">Nguyễn Thành Nam — 24810310230</h1>
           <span class="brand-sub">Hardcore phần chấm riêng: 3 Form · Phân quyền · Full SQL &amp; ADO.NET</span>
         </div>
-        <span class="progress-pill" id="progressPill">Đã ôn: 0/4</span>
+        <span class="progress-pill" id="progressPill">Đã ôn: 0/5</span>
       </div>
       <nav class="nav-pills" aria-label="Điều hướng nhanh">
         <a class="nav-pill active" href="#pham-vi">Phạm vi của Nam</a>
@@ -278,6 +278,45 @@
             <ul>
               <li><code>FormLogin</code> truyền <code>TaiKhoanDTO</code> sang <code>FormMain</code>.</li>
               <li><code>FormMain</code> hiện Họ tên &amp; Vai trò dưới đáy, ẩn/hiện menu theo <code>QuyenHan</code>, và truyền tiếp <code>TaiKhoanDTO</code> sang các Form con hoặc <code>FormChangePassword</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article id="form-sql-io" class="card">
+        <div class="flow-head">
+          <div>
+            <span class="badge badge-nam">Cơ chế tổng quát trên cả 12 Form</span>
+            <h3>Học sâu SQL: Cách các Form lấy dữ liệu ra &amp; trả kết quả về SQL Server</h3>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="done-checkbox" data-step-id="n5" /> Đã nhớ</label>
+        </div>
+
+        <div class="io-grid">
+          <div class="io-box do">
+            <h4>1. Lấy dữ liệu TỪ SQL → Lên Form (<code>ExecuteQuery</code>)</h4>
+            <ul>
+              <li><strong>Trong <code>DbHelper.cs</code>:</strong> Mở <code>SqlConnection</code>, tạo <code>SqlCommand</code> kiểu <code>StoredProcedure</code>, gắn <code>SqlParameter</code> rồi dùng <code>SqlDataAdapter.Fill</code> đổ dữ liệu ra <code>DataTable</code> (kèm <code>CleanDataTable</code> làm sạch font).</li>
+              <li><strong>Đổ vào Bảng (<code>DataGridView</code>):</strong> Gán <code>dgv.DataSource = dt</code>; dùng <code>CellFormatting</code> đổi mã không dấu (<code>DangThue</code>, <code>ChuaThanhToan</code>) thành tiếng Việt có dấu.</li>
+              <li><strong>Đổ vào Hộp chọn (<code>ComboBox</code>):</strong> Gán <code>DisplayMember</code> (tên hiện ra như <code>SoPhong</code>) và <code>ValueMember</code> (mã khóa chính <code>MaPhong</code> gửi xuống SQL).</li>
+              <li><strong>Đổ vào Thẻ / Đối tượng:</strong> Đọc <code>dt.Rows[0]</code> tạo <code>TaiKhoanDTO</code> (<code>FormLogin</code>), hoặc duyệt từng dòng tạo thẻ <code>UCRoomStatusCard</code> (<code>FormPhong</code>) / thẻ KPI (<code>FormBaoCaoThongKe</code>).</li>
+            </ul>
+          </div>
+
+          <div class="io-box sys">
+            <h4>2. Trả dữ liệu TỪ Form → Ghi xuống SQL (<code>ExecuteScalar</code> / <code>ExecuteNonQuery</code>)</h4>
+            <ul>
+              <li><strong>Thêm mới (<code>INSERT</code>):</strong> Dùng <code>ExecuteScalar</code> gọi <code>sp_Them...</code>; SQL chèn xong chạy <code>SELECT SCOPE_IDENTITY()</code> trả về <strong>ID vừa tạo</strong> (&gt; 0 là thành công).</li>
+              <li><strong>Sửa / Xóa (<code>UPDATE / DELETE</code>):</strong> Dùng <code>ExecuteNonQuery</code> gọi <code>sp_CapNhat...</code> hoặc <code>sp_Xoa...</code> trả về <strong>số dòng bị tác động</strong> (&gt; 0 là thành công).</li>
+              <li><strong>Nhiều bảng cùng lúc (<code>Transaction</code>):</strong> <code>ExecuteTransaction</code> trong <code>DbHelper.cs</code> (VD: <code>LapHoaDonKemChiTiet</code> tạo <code>HoaDon</code> rồi chèn nhiều <code>ChiTietHoaDon</code>; lỗi giữa chừng thì <code>Rollback</code> toàn bộ).</li>
+            </ul>
+          </div>
+
+          <div class="io-box see">
+            <h4>3. Kết quả trả ngược lên Form cho người dùng thấy</h4>
+            <ul>
+              <li><strong>Tầng BLL trả Tuple 2–3 giá trị:</strong> Ví dụ <code>(bool Success, string Message, int Id)</code> hoặc <code>(TaiKhoanDTO?, string Message)</code>.</li>
+              <li><strong>Nếu <code>Success == false</code>:</strong> Form hiện cảnh báo lý do cụ thể (trùng CCCD, chưa chốt số điện nước, còn nợ không cho thanh lý...) và giữ nguyên dữ liệu đang nhập để sửa.</li>
+              <li><strong>Nếu <code>Success == true</code>:</strong> Form hiện thông báo thành công, gọi lại <code>LoadData()</code> để kéo <code>DataTable</code> mới từ SQL lên làm tươi bảng ngay lập tức.</li>
             </ul>
           </div>
         </div>
