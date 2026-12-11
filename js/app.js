@@ -1,7 +1,7 @@
 (() => {
-  const STORAGE_KEY = "ancu_training_done_v1";
+  const STORAGE_KEY = "ancu_training_viva_done_v2";
 
-  // 1. Role Filter on Workflow Cards
+  // 1. Role Filter on Scenario Cards
   const filterBtns = document.querySelectorAll(".filter-btn");
   const flowCards = document.querySelectorAll("[data-roles]");
 
@@ -22,7 +22,20 @@
     });
   });
 
-  // 2. Progress Checklist (persisted in localStorage)
+  // 2. Quick Search in Form Map Table
+  const mapSearch = document.getElementById("mapSearch");
+  const mapRows = document.querySelectorAll("#formMapBody tr");
+  if (mapSearch) {
+    mapSearch.addEventListener("input", () => {
+      const q = mapSearch.value.trim().toLowerCase();
+      mapRows.forEach((row) => {
+        const text = row.textContent?.toLowerCase() || "";
+        row.style.display = !q || text.includes(q) ? "" : "none";
+      });
+    });
+  }
+
+  // 3. Progress Checklist
   let savedDone = {};
   try {
     savedDone = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -52,7 +65,7 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(savedDone));
         } catch {
-          // ignore storage quota issues
+          // ignore
         }
       }
       updateProgress();
@@ -60,7 +73,7 @@
   });
   updateProgress();
 
-  // 3. Lightbox Image Zoom (Mobile + Desktop)
+  // 4. Lightbox Zoom Modal
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxTitle = document.getElementById("lightboxTitle");
@@ -108,7 +121,7 @@
     if (e.key === "Escape") closeLightbox();
   });
 
-  // 4. Sticky nav active state highlight on scroll
+  // 5. Sticky nav highlight
   const navLinks = document.querySelectorAll(".nav-pill");
   const sections = document.querySelectorAll("section[id]");
 
@@ -128,7 +141,7 @@
 
   sections.forEach((sec) => observer.observe(sec));
 
-  // 5. Back to Top
+  // 6. Back to top
   const toTopBtn = document.getElementById("toTopBtn");
   if (toTopBtn) {
     toTopBtn.addEventListener("click", () => {

@@ -1,28 +1,23 @@
-# 01. Tổng quan Phần mềm Quản lý Chung cư An Cư
+# 01. Tổng quan nhanh & Vị trí 12 Form trong Source Code
 
-## 1. Công dụng chính
-Hệ thống **Quản lý Chung cư An Cư** là ứng dụng WinForms (.NET 10 / C#) kết nối SQL Server giúp số hóa toàn bộ nghiệp vụ vận hành chung cư:
-- Quản lý danh mục tòa nhà, phòng (bảng + sơ đồ thẻ trực quan) và trang thiết bị bàn giao từng phòng.
-- Quản lý hồ sơ cư dân (kiểm tra CCCD 12 số không trùng, SĐT 10 số, tối đa 1 chủ hộ/phòng, tự cấp tài khoản cư dân).
-- Quản lý vòng đời hợp đồng thuê nhà (lập mới tự đổi trạng thái phòng, gia hạn, thanh lý chặn nợ, in hợp đồng PDF).
-- Ghi chốt chỉ số điện nước hàng tháng, tính tiền điện **lũy tiến 6 bậc EVN** và nước **15.000 đ/m³**.
-- Tự động lập hóa đơn tháng, thu tiền từng phần/toàn phần, cập nhật trạng thái tất toán và in phiếu thu PDF.
-- Tiếp nhận phản ánh/báo hỏng 2 chiều giữa Khách thuê và Quản lý, đánh giá chất lượng 1–5 sao và bảng tin thông báo.
-- Dashboard tổng quan (4 KPI, biểu đồ doanh thu 12 tháng) và xuất báo cáo Excel (`.xlsx` qua ClosedXML).
+## 1. Phần mềm dùng để làm gì?
+Quản lý trọn vẹn tòa chung cư trên cùng 1 CSDL SQL Server (`QuanLyChungCuAnCu`) cho 3 đối tượng:
+- **Chủ chung cư (`admin / admin123`)**: Vào thẳng **Dashboard & Báo cáo**, thấy đủ 8 menu, xem doanh thu, tỷ lệ lấp đầy, công nợ, xuất Excel.
+- **Quản lý tòa nhà (`quanly01 / quanly123`)**: Vào thẳng **Danh mục phòng**, thấy đủ 8 menu, thực hiện toàn bộ nghiệp vụ hàng ngày (phòng, thiết bị, khách thuê, hợp đồng, điện nước, hóa đơn, thu tiền, xử lý báo hỏng, đăng thông báo).
+- **Cư dân / Khách thuê (`khachthue01 / khach123`)**: Vào thẳng **Hóa đơn & Thu tiền** của riêng phòng mình, chỉ thấy **5 menu** (ẩn 3 menu: Quản lý phòng, Quản lý khách thuê, Báo cáo thống kê).
 
-## 2. Kiến trúc 3 tầng & 5 Project trong Solution
-```text
-AnCuManagement.sln
-├── AnCuManagement.GUI     # Form WinForms, UserControls, UiPolishHelper
-├── AnCuManagement.BLL     # Nghiệp vụ, validate, tính EVN, kiểm tra điều kiện
-├── AnCuManagement.DAL     # DbHelper, DbInitializer, gọi Stored Procedure ADO.NET
-├── AnCuManagement.DTO     # 13 thực thể truyền dữ liệu giữa các tầng
-└── AnCuManagement.Common  # AppConstants, PasswordHasher, ValidationHelper, FormatHelper, ExcelExportHelper
-```
-
-## 3. Tài khoản demo mặc định
-| Vai trò | Tên đăng nhập | Mật khẩu | Màn hình mở đầu |
-| :--- | :--- | :--- | :--- |
-| Chủ chung cư (`ChuNha`) | `admin` | `admin123` | Dashboard & Báo cáo |
-| Quản lý tòa nhà (`QuanLy`) | `quanly01` | `quanly123` | Danh mục phòng |
-| Cư dân / Khách thuê (`KhachThue`) | `khachthue01` | `khach123` | Hóa đơn & Thu tiền |
+## 2. Bản đồ vị trí 12 Form trong Visual Studio (`AnCuManagement.GUI\Forms\`)
+| Menu / Màn hình | File Form trong Source Code | Phụ trách |
+| :--- | :--- | :--- |
+| Màn hình Đăng nhập | `AnCuManagement.GUI\Forms\FormLogin.cs` | Nguyễn Thành Nam |
+| Khung chính (Menu + Thanh trạng thái) | `AnCuManagement.GUI\Forms\FormMain.cs` | Nguyễn Thành Nam |
+| Hệ thống → Đổi mật khẩu | `AnCuManagement.GUI\Forms\FormChangePassword.cs` | Nguyễn Thành Nam |
+| Quản lý phòng → Danh mục phòng | `AnCuManagement.GUI\Forms\FormPhong.cs` | Phan Công Thành Đạt |
+| Quản lý phòng → Thiết bị & Tiện nghi | `AnCuManagement.GUI\Forms\FormThietBiPhong.cs` | Phan Công Thành Đạt |
+| Quản lý khách thuê → Hồ sơ cư dân | `AnCuManagement.GUI\Forms\FormKhachThue.cs` | Phan Công Thành Đạt |
+| Hợp đồng → Hợp đồng thuê nhà | `AnCuManagement.GUI\Forms\FormHopDong.cs` | Lê Ngọc Quyền |
+| Điện nước & Dịch vụ → Chỉ số điện nước | `AnCuManagement.GUI\Forms\FormChiSoDienNuoc.cs` | Lê Ngọc Quyền |
+| Điện nước & Dịch vụ → Bảng giá dịch vụ | `AnCuManagement.GUI\Forms\FormDichVu.cs` | Lê Ngọc Quyền |
+| Hóa đơn & Thanh toán → Hóa đơn & Thu tiền | `AnCuManagement.GUI\Forms\FormHoaDonThanhToan.cs` | Nguyễn Văn Tiến |
+| Yêu cầu & Thông báo → Báo hỏng & Thông báo | `AnCuManagement.GUI\Forms\FormYeuCauThongBao.cs` | Nguyễn Văn Tiến |
+| Báo cáo thống kê → Dashboard & Báo cáo | `AnCuManagement.GUI\Forms\FormBaoCaoThongKe.cs` | Nguyễn Văn Tiến |
